@@ -32,7 +32,7 @@ const WORK_IN_PROGRESS = [
     text: "I built this portfolio in December 2026 and I am still adding to it — new projects, papers and figures as they come.",
     link: null },
   { title: "Figures still to add", status: "To do",
-    text: "The 2018 Mitigation strategies paper figures are not here yet, and the ESWW 2023 posters are phone screenshots for now. Both will be replaced with full-resolution versions when I have the files.",
+    text: "The 2018 Mitigation strategies paper figures are not here yet — they will be added once I have the paper file.",
     link: null },
 ];
 
