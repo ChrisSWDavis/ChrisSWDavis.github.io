@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chris Davis — Computational Physicist &amp; Data Scientist</title>
-<meta name="description" content="Chris Davis: computational physicist and data scientist working on atmospheric radiation, space weather and scientific software. Lead developer of MAIRE+, creator of AniMAIRE.">
+<title>Chris Davis — Data Scientist &amp; Computational Physicist</title>
+<meta name="description" content="Chris Davis: data scientist and computational physicist working on atmospheric radiation, space weather and scientific software. Lead developer of MAIRE+, creator of AniMAIRE.">
 <style>
   :root { --navy:#1f3a5f; --teal:#0e7c7b; --ink:#1c1c1c; --muted:#5a5a5a;
           --line:#dfe3e8; --bg:#ffffff; --soft:#f4f7f9; --amber:#b7791f; }
@@ -54,6 +54,7 @@
   .pill.co { background:#fdf1d7; color:#8a5a00; }
   .pill.lang { background:#e8eef5; color:var(--navy); }
   .pill.type { background:#eef6f6; color:var(--teal); }
+  .pill.ds { background:#e6f0fa; color:#1f4e79; }
   ul.tight { margin:.3rem 0 .8rem; padding-left:1.2rem; }
   ul.tight li { margin-bottom:.35rem; }
   .pub { margin-bottom:.85rem; overflow:auto; }
@@ -77,6 +78,42 @@
   .timeline .role b { display:block; }
   footer { border-top:1px solid var(--line); margin-top:2.5rem; padding:1.2rem 0 2.5rem;
            color:var(--muted); font-size:.88rem; }
+  /* --- project cards --- */
+  .proj-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:.9rem; }
+  .proj { background:var(--soft); border:1px solid var(--line); border-radius:10px;
+          overflow:hidden; margin:0; padding:0; text-align:left; font:inherit; color:inherit;
+          cursor:pointer; display:flex; flex-direction:column; width:100%; }
+  .proj:hover, .proj:focus-visible { border-color:var(--teal); box-shadow:0 2px 10px rgba(14,124,123,.18); outline:none; }
+  .proj .thumb { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; background:#fff;
+          border-bottom:1px solid var(--line); }
+  .proj .thumb svg { width:100%; height:100%; display:block; }
+  .proj .body { padding:.8rem .95rem .95rem; display:flex; flex-direction:column; gap:.35rem; flex:1; }
+  .proj h3 { margin:0; font-size:1.02rem; }
+  .proj .year { font-size:.8rem; font-weight:700; color:var(--navy); }
+  .proj p.sum { margin:0; font-size:.92rem; }
+  .proj .more { font-size:.85rem; font-weight:700; color:var(--teal); margin-top:auto; }
+  .chips { display:flex; flex-wrap:wrap; gap:.3rem; margin-top:.15rem; }
+  .chip { display:inline-block; font-size:.72rem; font-weight:600; border-radius:999px;
+          padding:.08rem .5rem; background:#e8eef5; color:var(--navy); }
+  .chip.ds { background:#e6f0fa; color:#1f4e79; }
+  .featured { border:2px solid var(--amber); }
+  .featured .body { background:#fffdf4; }
+  .feat-star { font-size:.72rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--amber); }
+  .yearhead { color:var(--navy); font-size:1rem; font-weight:800; margin:1.2rem 0 .6rem;
+          border-bottom:1px solid var(--line); padding-bottom:.25rem; }
+  /* --- detail dialog --- */
+  dialog#detail { border:1px solid var(--line); border-radius:12px; padding:0; max-width:640px;
+          width:calc(100vw - 2rem); box-shadow:0 12px 40px rgba(0,0,0,.3); }
+  dialog#detail::backdrop { background:rgba(18,35,58,.55); }
+  #detail .d-head { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem;
+          padding:1rem 1.2rem 0; }
+  #detail .d-head h3 { margin:0; font-size:1.25rem; }
+  #detail .d-close { border:1px solid var(--line); background:#fff; border-radius:8px;
+          font-size:1rem; padding:.25rem .6rem; cursor:pointer; }
+  #detail .d-body { padding:.5rem 1.2rem 1.3rem; }
+  #detail .d-body img.hero-img, #detail .d-body .hero-svg { width:100%; height:auto; max-height:300px;
+          object-fit:cover; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  #detail .d-body .hero-svg svg { width:100%; height:auto; max-height:300px; display:block; }
   @media (max-width:560px){
     header.hero h1{font-size:1.7rem;}
     .hero-flex{flex-direction:column;}
@@ -92,7 +129,7 @@
     <img class="portrait" src="LinkedIn-profile-photo.jpg" alt="Chris Davis">
     <div>
       <h1>Dr Chris Davis</h1>
-      <p class="tag">Scientific Software Developer &middot; Data Specialist &middot; Computational Physicist</p>
+      <p class="tag">Data Scientist &middot; Scientific Software Developer &middot; Computational Physicist</p>
       <p class="intro">I model radiation in space and in the atmosphere, and build the software that
       turns those models into tools people can actually use. I led development of MAIRE+, an atmospheric
       radiation nowcasting system now running on Met Office systems, and I created AniMAIRE, an
@@ -108,7 +145,7 @@
 </header>
 
 <nav><div class="wrap">
-  <a href="#about">About</a><a href="#projects">Research</a><a href="#software">Software</a>
+  <a href="#about">About</a><a href="#featured">Featured</a><a href="#projects">Projects</a>
   <a href="#publications">Publications</a><a href="#conferences">Conferences</a>
   <a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
 </div></nav>
@@ -126,230 +163,208 @@
   technical work where I can build tools around messy real data. My current focus is atmospheric
   ionising radiation, ground-level enhancement events, neutron monitor data, cosmic-ray and solar
   energetic particle transport, magnetospheric modelling and Geant4 Monte Carlo simulation.</p>
+  <p><b>Roles I am looking for, in order:</b></p>
+  <ol class="tight">
+    <li><b>Data science</b> — building models and tools from real, messy data</li>
+    <li><b>Research software engineering / scientific computing</b></li>
+    <li><b>Physics-adjacent modelling and simulation</b> — Monte Carlo, radiation transport, space weather</li>
+    <li><b>Space physics postdocs</b></li>
+  </ol>
   <p class="meta">20 publications &middot; 116 citations (ResearchGate, December 2026) &middot;
   Based in Woking, Surrey, UK</p>
 </section>
 
-<section id="projects">
-  <h2>Research projects</h2>
-
-  <div class="card">
-    <h3>MAIRE+</h3>
-    <p>Lead developer of MAIRE+, an operational Fortran/Python atmospheric radiation nowcasting
-    pipeline on Met Office systems under the SWIMMR programme. It models the aviation radiation
-    environment in real time and compares its predictions with in-situ measurements during
-    ground-level enhancements. <a href="https://spaceweather.surrey.ac.uk/maire-s_nowcast.php">Live MAIRE-S nowcast</a></p>
-    <figure>
-      <img src="https://raw.githubusercontent.com/ssc-maire/AniMAIRE-public/main/Isotropic_40kft_example.svg" alt="Isotropic dose rate map at 40,000 ft" loading="lazy">
-      <figcaption>Modelled dose rates at 40,000 ft under isotropic conditions — the kind of map
-      MAIRE+ produces. Image from the AniMAIRE repository.</figcaption>
-    </figure>
-  </div>
-
-  <div class="card">
-    <h3>AniMAIRE</h3>
-    <p>Creator and maintainer of AniMAIRE, an open-source Python package on PyPI for calculating
-    atmospheric ionising radiation dose rates and single event effect rates during anisotropic
-    conditions, with an XGBoost fast path for cut-off rigidity. Lead-authored the 2024
-    <i>Space Weather</i> paper on it.</p>
-    <figure>
-      <img class="logo" src="https://raw.githubusercontent.com/ssc-maire/AniMAIRE-public/main/AniMAIRE_logo.png" alt="AniMAIRE logo" loading="lazy">
-    </figure>
-    <figure>
-      <img src="https://raw.githubusercontent.com/ssc-maire/AniMAIRE-public/main/Anisotropic_40kft_example.svg" alt="AniMAIRE anisotropic dose rate map at 40,000 ft" loading="lazy">
-      <figcaption>AniMAIRE anisotropic dose rate map at 40,000 ft, from the AniMAIRE repository.</figcaption>
-    </figure>
-    <figure>
-      <img src="https://raw.githubusercontent.com/ssc-maire/AniMAIRE-public/main/39kft_heatmap_animation_no_contours_anisotropic.gif" alt="Animated AniMAIRE dose rate map" loading="lazy">
-      <figcaption>Animated AniMAIRE dose rate map, from the AniMAIRE repository.</figcaption>
-    </figure>
-  </div>
-
-  <div class="card">
-    <h3>GLE77 — atmospheric radiation during a ground-level enhancement</h3>
-    <p>Lead author of the October 2026 <i>Space Weather</i> paper reporting observations of
-    atmospheric radiation increases during GLE 77 from new airborne and ground-level instruments,
-    based on a non-parametric joint inversion of solar energetic particle spectra and pitch-angle
-    distributions.</p>
-    <figure>
-      <img src="https://raw.githubusercontent.com/ssc-maire/AniMAIRE-public/main/Ani_GLE_only_timestamp1_with_legend.svg" alt="AniMAIRE dose rate map during a ground-level enhancement" loading="lazy">
-      <figcaption>Modelled dose rates during a ground-level enhancement, from the AniMAIRE repository.</figcaption>
-    </figure>
-  </div>
-
-  <div class="card">
-    <h3>SAIRA instruments</h3>
-    <p>Co-author of the June 2026 <i>Space Weather</i> paper on the development and deployment of
-    the Smart Active Ionising Radiation at Altitude (SAIRA) instruments for space weather
-    applications — balloon- and aircraft-borne detectors measuring ionising radiation at altitude.</p>
-    <p class="meta">Snippet: the SAIRA instruments are the new airborne detectors whose GLE77
-    measurements were compared against MAIRE+ in my 2026 paper.</p>
-  </div>
-
-  <div class="card">
-    <h3>HEPI — Cherenkov detector for an ESA CubeSat</h3>
-    <p>Led Geant4 detector simulations characterising the signals and backgrounds in a low Earth
-    orbiting Cherenkov detector, and background mitigation strategies, for the ESA HEPI CubeSat.
-    Lead-authored in <i>JGR: Space Physics</i>, March 2026.</p>
-    <p class="snippet-label">Code — building a Geant4/GRAS simulation run (SpaceCherenkovSimulator)</p>
-<pre>def run_gras_simulation():
-    with open("gras_bash_script.sh","w") as gras_bash_script:
-        gras_bash_script.write("#!/bin/bash\n")
-        gras_bash_script.write("source /home/chrisswdavis/gras-06-00-beta/config/gras-env.sh\n")
-        gras_bash_script.write("gras template_gras_input_macro.in\n")</pre>
-  </div>
-
-  <div class="card">
-    <h3>ATHENA / PhD research</h3>
-    <p>Geant4 modelling of the radiation-induced background for the ESA ATHENA Wide Field Imager,
-    mitigation strategies including magnetic shielding, and beamline experiments to validate the
-    simulations. PhD thesis, The Open University, 2021.</p>
-    <p class="snippet-label">Code — rigidity to energy conversion, from my particle calculator notebooks</p>
-<pre>def calc_energy_from_rigidity_in_MeV(rigidity_in_GV, Z=1, A=1):
-    T0 = A * 0.938
-    energy_in_GeV = -T0 + np.sqrt(T0**2 + ((rigidity_in_GV * Z / A)**2))
-    return energy_in_GeV * 1000.0</pre>
-  </div>
-
-  <div class="card">
-    <h3>SURF</h3>
-    <p>Simulating the SURF instrument to investigate excess electrons in the inner Van Allen belt.</p>
-    <p class="meta">Snippet: the Van Allen belts are the zones of trapped charged particles around
-    Earth — SURF was built to investigate an unexplained excess of electrons in the inner belt.</p>
-  </div>
-
-  <div class="card">
-    <h3>British Gymnastics team-selection tool</h3>
-    <p>Built a Python optimisation tool for British Gymnastics to optimise team selection for
-    international competitions, using machine learning to evaluate the optimisation methods.
-    Host project of my Faculty Fellowship in Data Science (October–November 2026), planned for
-    use at LA 2028.</p>
-    <p class="meta">Snippet: the tool picks the team line-up that maximises expected score across
-    apparatus, and the machine learning step tests how robust that pick is.</p>
-  </div>
-
-  <div class="card">
-    <h3>Cut-off rigidity toolkit</h3>
-    <p>An open-source Python wrapper for MAGNETOCOSMICS for calculating cut-off rigidities and
-    asymptotic directions in Earth&rsquo;s magnetosphere. Presented as a sole-author poster at
-    ESWW 2023.</p>
-    <p class="snippet-label">Code — running MAGNETOCOSMICS to get asymptotic directions</p>
-<pre>def get_magcos_asymp_dirs(
-        array_of_lats_and_longs=...,
-        KpIndex=2,
-        dateAndTime=dt.datetime.now(),
-        ...):
-    print("running MAGNETOCOSMICS to acquire asymptotic directions...")
-    MAGCOSrunManager = MAGNETOCOSMICSrunManager(dateAndTime, KpIndex, cache=cache)</pre>
+<section id="featured">
+  <h2>Featured projects</h2>
+  <p>Three projects that show the range best: an operational system, an open-source data science
+  package, and a pure data science project. Tap any project card on this page for more detail.</p>
+  <div class="proj-grid">
+    <button class="proj featured" data-p="maire" type="button">
+      <span class="thumb"><img src="https://raw.githubusercontent.com/ssc-maire/AniMAIRE-public/main/Isotropic_40kft_example.svg" alt="Modelled dose rates at 40,000 ft" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></span>
+      <span class="body"><span class="feat-star">Featured</span><span class="year">2021 – present</span>
+      <h3>MAIRE+</h3>
+      <p class="sum">Operational atmospheric radiation nowcasting, running on Met Office systems.</p>
+      <span class="chips"><span class="chip">Fortran</span><span class="chip">Python</span><span class="chip ds">Data pipelines</span><span class="chip">Operational systems</span></span>
+      <span class="more">More info &rarr;</span></span>
+    </button>
+    <button class="proj featured" data-p="animaire" type="button">
+      <span class="thumb"><img src="https://raw.githubusercontent.com/ssc-maire/AniMAIRE-public/main/Anisotropic_40kft_example.svg" alt="AniMAIRE anisotropic dose rate map at 40,000 ft" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></span>
+      <span class="body"><span class="feat-star">Featured</span><span class="year">2024</span>
+      <h3>AniMAIRE</h3>
+      <p class="sum">Open-source Python package for anisotropic atmospheric radiation modelling, on PyPI.</p>
+      <span class="chips"><span class="chip">Python</span><span class="chip ds">XGBoost</span><span class="chip ds">Data modelling</span><span class="chip">PyPI</span></span>
+      <span class="more">More info &rarr;</span></span>
+    </button>
+    <button class="proj featured" data-p="gymnastics" type="button">
+      <span class="thumb"><svg viewBox="0 0 400 225" role="img" aria-label="Bar chart of gymnastics apparatus scores"><rect width="400" height="225" fill="#f4f7f9"/><g fill="#0e7c7b"><rect x="50" y="120" width="34" height="70"/><rect x="105" y="95" width="34" height="95"/><rect x="160" y="130" width="34" height="60"/><rect x="215" y="70" width="34" height="120"/><rect x="270" y="105" width="34" height="85"/><rect x="325" y="140" width="34" height="50"/></g><line x1="40" y1="190" x2="370" y2="190" stroke="#1f3a5f" stroke-width="2"/><text x="50" y="212" font-size="12" fill="#5a5a5a">Apparatus scores, optimised team line-up</text></svg></span>
+      <span class="body"><span class="feat-star">Featured</span><span class="year">2026</span>
+      <h3>British Gymnastics team-selection tool</h3>
+      <p class="sum">Optimisation and machine learning for team selection, built for LA 2028.</p>
+      <span class="chips"><span class="chip ds">Python</span><span class="chip ds">Optimisation</span><span class="chip ds">Machine learning</span><span class="chip ds">Data science</span></span>
+      <span class="more">More info &rarr;</span></span>
+    </button>
   </div>
 </section>
 
-<section id="software">
-  <h2>Software</h2>
-  <p>Public, open-source repositories. Only projects with real code and documentation are listed here.</p>
+<section id="projects">
+  <h2>All projects</h2>
+  <p>Every project, in chronological order from my PhD to today. Click any card for the full story:
+  what I did, the skills it used, and links to the code or paper.</p>
 
-  <div class="card">
-    <h3><a href="https://github.com/ssc-maire/AniMAIRE-public">AniMAIRE-public</a>
-      <span class="pill lang">Jupyter Notebook</span></h3>
-    <p>A Python toolkit for calculating dose rates in Earth&rsquo;s atmosphere from any incoming
-    proton or alpha particle spectra, with any pitch angle distribution, and during any
-    magnetospheric conditions. 6 stars, 5 forks. Related publication: AniMAIRE, <i>Space Weather</i>, 2024.</p>
-    <p class="snippet-label">Code — the main entry point, run_from_spectra</p>
-<pre>def run_from_spectra(
-        proton_rigidity_spectrum=None,
-        alpha_rigidity_spectrum=None,
-        reference_pitch_angle_latitude=0.0,
-        reference_pitch_angle_longitude=45.0,
-        altitudes_in_kft=None,
-        Kp_index=None,
-        date_and_time=None,
-        use_OTSOpy=True,
-        ...) -&gt; DoseRateFrame:</pre>
+  <div class="yearhead">2017 — PhD, The Open University</div>
+  <div class="proj-grid">
+    <button class="proj" data-p="athena" type="button">
+      <span class="thumb"><svg viewBox="0 0 400 225" role="img" aria-label="Diagram of a magnetic shield around a detector"><rect width="400" height="225" fill="#f4f7f9"/><circle cx="200" cy="112" r="70" fill="none" stroke="#1f3a5f" stroke-width="2"/><circle cx="200" cy="112" r="45" fill="none" stroke="#0e7c7b" stroke-width="2"/><rect x="185" y="97" width="30" height="30" fill="#b7791f"/><path d="M60 112 H130 M270 112 H340 M200 20 V60 M200 165 V205" stroke="#5a5a5a" stroke-width="1.5" stroke-dasharray="5 4"/><text x="200" y="215" font-size="12" fill="#5a5a5a" text-anchor="middle">Magnetic shielding around a detector</text></svg></span>
+      <span class="body"><span class="year">2017 – 2021</span>
+      <h3>ATHENA / PhD research</h3>
+      <p class="sum">Geant4 modelling of the radiation-induced background for ESA&rsquo;s ATHENA Wide Field Imager.</p>
+      <span class="chips"><span class="chip">Geant4</span><span class="chip">C++</span><span class="chip">Monte Carlo</span><span class="chip">HPC</span></span>
+      <span class="more">More info &rarr;</span></span>
+    </button>
+    <button class="proj" data-p="surf" type="button">
+      <span class="thumb"><svg viewBox="0 0 400 225" role="img" aria-label="Diagram of the Van Allen belts around Earth"><rect width="400" height="225" fill="#12233a"/><circle cx="200" cy="112" r="26" fill="#0e7c7b"/><ellipse cx="200" cy="112" rx="90" ry="34" fill="none" stroke="#7fb3d5" stroke-width="6" opacity=".7"/><ellipse cx="200" cy="112" rx="150" ry="58" fill="none" stroke="#b7791f" stroke-width="6" opacity=".55"/><text x="200" y="215" font-size="12" fill="#d7e5f2" text-anchor="middle">The Van Allen belts around Earth</text></svg></span>
+      <span class="body"><span class="year">2017 – 2021</span>
+      <h3>SURF</h3>
+      <p class="sum">Simulating the SURF instrument to investigate excess electrons in the inner Van Allen belt.</p>
+      <span class="chips"><span class="chip">Geant4</span><span class="chip">Simulation</span><span class="chip ds">Data analysis</span></span>
+      <span class="more">More info &rarr;</span></span>
+    </button>
   </div>
 
-  <div class="card">
-    <h3><a href="https://github.com/ssc-maire/CosRayModifiedISO">CosRayModifiedISO</a>
-      <span class="pill lang">Python</span></h3>
-    <p>A Python library for acquiring galactic cosmic ray spectra at Earth from the ISO model as
-    modified by DLR. 6 stars, 2 forks.</p>
-    <p class="snippet-label">Code — differential rigidity flux from the ISO model</p>
-<pre>def getRigidityFluxesFromRigidities(
-        solarModulationWparameter: float,
-        atomicNumber: int,
-        rigidityListInGV: list):
-    """Differential rigidity flux at total rigidities (GV)."""</pre>
+  <div class="yearhead">2021 — Research Fellow, Surrey Space Centre</div>
+  <div class="proj-grid">
+    <button class="proj" data-p="maire" type="button">
+      <span class="thumb"><img src="https://raw.githubusercontent.com/ssc-maire/AniMAIRE-public/main/Isotropic_40kft_example.svg" alt="Modelled dose rates at 40,000 ft" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></span>
+      <span class="body"><span class="year">2021 – present</span>
+      <h3>MAIRE+</h3>
+      <p class="sum">Operational atmospheric radiation nowcasting, running on Met Office systems.</p>
+      <span class="chips"><span class="chip">Fortran</span><span class="chip">Python</span><span class="chip ds">Data pipelines</span><span class="chip">Operational systems</span></span>
+      <span class="more">More info &rarr;</span></span>
+    </button>
   </div>
 
-  <div class="card">
-    <h3><a href="https://github.com/ssc-maire/ParticleRigidityCalculationTools">ParticleRigidityCalculationTools</a>
-      <span class="pill lang">Python</span></h3>
-    <p>Python functions for converting particle data between kinetic energy and rigidity
-    (typically expressed in GV), and vice versa. 4 stars, 1 fork.</p>
-    <p class="snippet-label">Code — README example</p>
-<pre>import ParticleRigidityCalculationTools as PRCT
-
-particleKineticEnergyInMeV = [250.0, 578.5, 1056.8, 5123.9]
-PRCT.convertParticleEnergyToRigidity(particleKineticEnergyInMeV,
-    particleMassAU=1.0, particleChargeAU=1.0)
-# -&gt; rigidities of 0.729, 1.192, 1.761 and 5.989 GV</pre>
-    <p class="snippet-label">Code — the constants the conversions rest on</p>
-<pre>protonRestMass = dec.Decimal(1.67262192e-27)   # kg
-electronRestMass = dec.Decimal(9.1093837015e-31) # kg
-chargeOfElectron = dec.Decimal(1.60217663e-19)  # C
-c = dec.Decimal(299792458.0)                    # m/s</pre>
+  <div class="yearhead">2022 — Building the toolkit</div>
+  <div class="proj-grid">
+    <button class="proj" data-p="cosrayiso" type="button">
+      <span class="thumb"><svg viewBox="0 0 400 225" role="img" aria-label="Diagram of a falling cosmic-ray spectrum"><rect width="400" height="225" fill="#f4f7f9"/><line x1="50" y1="30" x2="50" y2="190" stroke="#1f3a5f" stroke-width="2"/><line x1="50" y1="190" x2="370" y2="190" stroke="#1f3a5f" stroke-width="2"/><path d="M60 50 C120 60 180 100 240 150 S330 185 360 188" fill="none" stroke="#0e7c7b" stroke-width="3"/><text x="200" y="215" font-size="12" fill="#5a5a5a" text-anchor="middle">Galactic cosmic-ray spectrum at Earth</text></svg></span>
+      <span class="body"><span class="year">2022</span>
+      <h3>CosRayModifiedISO</h3>
+      <p class="sum">Python library for galactic cosmic-ray spectra at Earth from the modified ISO model.</p>
+      <span class="chips"><span class="chip">Python</span><span class="chip ds">Data library</span><span class="chip">APIs</span></span>
+      <span class="more">More info &rarr;</span></span>
+    </button>
+    <button class="proj" data-p="prct" type="button">
+      <span class="thumb"><svg viewBox="0 0 400 225" role="img" aria-label="Diagram of kinetic energy against rigidity"><rect width="400" height="225" fill="#f4f7f9"/><line x1="50" y1="30" x2="50" y2="190" stroke="#1f3a5f" stroke-width="2"/><line x1="50" y1="190" x2="370" y2="190" stroke="#1f3a5f" stroke-width="2"/><path d="M60 180 C140 170 220 120 360 45" fill="none" stroke="#0e7c7b" stroke-width="3"/><circle cx="140" cy="158" r="5" fill="#b7791f"/><circle cx="240" cy="105" r="5" fill="#b7791f"/><circle cx="330" cy="58" r="5" fill="#b7791f"/><text x="200" y="215" font-size="12" fill="#5a5a5a" text-anchor="middle">Kinetic energy against rigidity</text></svg></span>
+      <span class="body"><span class="year">2022</span>
+      <h3>ParticleRigidityCalculationTools</h3>
+      <p class="sum">Converting particle data between kinetic energy and rigidity, and back.</p>
+      <span class="chips"><span class="chip">Python</span><span class="chip">Numerical methods</span><span class="chip ds">Data tools</span></span>
+      <span class="more">More info &rarr;</span></span>
+    </button>
+    <button class="proj" data-p="doseflux" type="button">
+      <span class="thumb"><svg viewBox="0 0 400 225" role="img" aria-label="Diagram of dose rate rising with altitude"><rect width="400" height="225" fill="#f4f7f9"/><line x1="50" y1="30" x2="50" y2="190" stroke="#1f3a5f" stroke-width="2"/><line x1="50" y1="190" x2="370" y2="190" stroke="#1f3a5f" stroke-width="2"/><path d="M60 185 C150 180 240 140 360 50" fill="none" stroke="#0e7c7b" stroke-width="3"/><text x="200" y="215" font-size="12" fill="#5a5a5a" text-anchor="middle">Dose rate against altitude</text></svg></span>
+      <span class="body"><span class="year">2022</span>
+      <h3>DoseAndFluxCalculator</h3>
+      <p class="sum">Radiation dose rates in the atmosphere from an incoming particle spectrum.</p>
+      <span class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip ds">Data pipelines</span></span>
+      <span class="more">More info &rarr;</span></span>
+    </button>
   </div>
 
-  <div class="card">
-    <h3><a href="https://github.com/ssc-maire/AsymptoticDirectionsCalculator-public">AsymptoticDirectionsCalculator-public</a>
-      <span class="pill lang">Python</span></h3>
-    <p>Python library for calculating asymptotic directions and vertical cut-off rigidities.
-    3 stars, 1 fork.</p>
-    <p class="snippet-label">Code — running MAGNETOCOSMICS for asymptotic directions</p>
-<pre>def get_magcos_asymp_dirs(
-        array_of_lats_and_longs=...,
-        KpIndex=2,
-        dateAndTime=dt.datetime.now(),
-        ...):
-    print("running MAGNETOCOSMICS to acquire asymptotic directions...")</pre>
+  <div class="yearhead">2023 — Magnetosphere and detectors</div>
+  <div class="proj-grid">
+    <button class="proj" data-p="toolkit" type="button">
+      <span class="thumb"><svg viewBox="0 0 400 225" role="img" aria-label="Diagram of magnetic field lines around Earth"><rect width="400" height="225" fill="#f4f7f9"/><circle cx="200" cy="112" r="28" fill="#1f3a5f"/><path d="M200 84 C120 40 90 112 200 140 M200 84 C280 40 310 112 200 140 M200 84 C160 20 240 20 200 84" fill="none" stroke="#0e7c7b" stroke-width="2"/><text x="200" y="215" font-size="12" fill="#5a5a5a" text-anchor="middle">Cut-off rigidities in Earth&rsquo;s magnetosphere</text></svg></span>
+      <span class="body"><span class="year">2023</span>
+      <h3>Cut-off rigidity toolkit</h3>
+      <p class="sum">Open-source Python wrapper for MAGNETOCOSMICS, for cut-off rigidities and asymptotic directions.</p>
+      <span class="chips"><span class="chip">Python</span><span class="chip">MAGNETOCOSMICS</span><span class="chip">Modelling</span></span>
+      <span class="more">More info &rarr;</span></span>
+    </button>
+    <button class="proj" data-p="asympdirs" type="button">
+      <span class="thumb"><svg viewBox="0 0 400 225" role="img" aria-label="Diagram of asymptotic directions of incoming particles"><rect width="400" height="225" fill="#f4f7f9"/><circle cx="200" cy="112" r="28" fill="#1f3a5f"/><path d="M330 30 Q240 90 205 88 M350 110 Q260 130 205 120 M330 195 Q250 150 205 135" fill="none" stroke="#0e7c7b" stroke-width="2" marker-end="none"/><circle cx="330" cy="30" r="5" fill="#b7791f"/><circle cx="350" cy="110" r="5" fill="#b7791f"/><circle cx="330" cy="195" r="5" fill="#b7791f"/><text x="200" y="215" font-size="12" fill="#5a5a5a" text-anchor="middle">Asymptotic directions of incoming particles</text></svg></span>
+      <span class="body"><span class="year">2023</span>
+      <h3>AsymptoticDirectionsCalculator-public</h3>
+      <p class="sum">Asymptotic directions and vertical cut-off rigidities, in Python.</p>
+      <span class="chips"><span class="chip">Python</span><span class="chip">MAGNETOCOSMICS</span><span class="chip">Modelling</span></span>
+      <span class="more">More info &rarr;</span></span>
+    </button>
+    <button class="proj" data-p="cherenkov" type="button">
+      <span class="thumb"><svg viewBox="0 0 400 225" role="img" aria-label="Diagram of a Cherenkov detector cone"><rect width="400" height="225" fill="#f4f7f9"/><path d="M200 40 L120 180 L280 180 Z" fill="none" stroke="#0e7c7b" stroke-width="2"/><path d="M200 40 L200 180" stroke="#b7791f" stroke-width="2" stroke-dasharray="6 4"/><circle cx="200" cy="40" r="6" fill="#1f3a5f"/><rect x="110" y="180" width="180" height="14" fill="#1f3a5f"/><text x="200" y="215" font-size="12" fill="#5a5a5a" text-anchor="middle">Cherenkov light cone in a detector</text></svg></span>
+      <span class="body"><span class="year">2023</span>
+      <h3>SpaceCherenkovSimulator</h3>
+      <p class="sum">Simulating charged particles and the Van Allen belts in simple space Cherenkov detectors.</p>
+      <span class="chips"><span class="chip">Python</span><span class="chip">Geant4</span><span class="chip">Jupyter</span></span>
+      <span class="more">More info &rarr;</span></span>
+    </button>
   </div>
 
-  <div class="card">
-    <h3><a href="https://github.com/ssc-maire/SpaceCherenkovSimulator">SpaceCherenkovSimulator</a>
-      <span class="pill lang">Jupyter Notebook</span></h3>
-    <p>A Python-based tool to simulate the effect of interplanetary charged particles and the
-    Van Allen belts on count rates and pulse height distributions in simple Cherenkov detectors
-    in space. 3 stars, 1 fork. Related work: HEPI Cherenkov detector simulations.</p>
-    <p class="snippet-label">Code — a Geant4 direction macro, built in Python</p>
-<pre>self.direction_command = "/gps/pos/type Surface\n" + \
-                         "/gps/pos/shape Sphere\n" + \
-                         f"/gps/pos/radius {sphere_radius_in_mm} mm\n" + \
-                         "/gps/ang/type cos\n" + \
-                         "/gps/ang/maxtheta 90 deg\n"</pre>
+  <div class="yearhead">2024 — AniMAIRE and GLE77</div>
+  <div class="proj-grid">
+    <button class="proj" data-p="animaire" type="button">
+      <span class="thumb"><img src="https://raw.githubusercontent.com/ssc-maire/AniMAIRE-public/main/Anisotropic_40kft_example.svg" alt="AniMAIRE anisotropic dose rate map at 40,000 ft" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></span>
+      <span class="body"><span class="year">2024</span>
+      <h3>AniMAIRE</h3>
+      <p class="sum">Open-source Python package for anisotropic atmospheric radiation modelling, on PyPI.</p>
+      <span class="chips"><span class="chip">Python</span><span class="chip ds">XGBoost</span><span class="chip ds">Data modelling</span><span class="chip">PyPI</span></span>
+      <span class="more">More info &rarr;</span></span>
+    </button>
+    <button class="proj" data-p="animairepub" type="button">
+      <span class="thumb"><img src="https://raw.githubusercontent.com/ssc-maire/AniMAIRE-public/main/39kft_heatmap_animation_no_contours_anisotropic.gif" alt="Animated AniMAIRE dose rate map" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></span>
+      <span class="body"><span class="year">2024</span>
+      <h3>AniMAIRE-public</h3>
+      <p class="sum">The AniMAIRE code itself: dose rates from any proton or alpha spectrum, any pitch angles.</p>
+      <span class="chips"><span class="chip">Python</span><span class="chip">Jupyter Notebook</span><span class="chip ds">Data modelling</span></span>
+      <span class="more">More info &rarr;</span></span>
+    </button>
+    <button class="proj" data-p="gle77" type="button">
+      <span class="thumb"><img src="https://raw.githubusercontent.com/ssc-maire/AniMAIRE-public/main/Ani_GLE_only_timestamp1_with_legend.svg" alt="Modelled dose rates during a ground-level enhancement" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></span>
+      <span class="body"><span class="year">2024 – 2026</span>
+      <h3>GLE77 — atmospheric radiation during a ground-level enhancement</h3>
+      <p class="sum">Lead author, <i>Space Weather</i> October 2026: radiation increases during GLE 77.</p>
+      <span class="chips"><span class="chip">Python</span><span class="chip ds">Statistics</span><span class="chip ds">Data analysis</span><span class="chip">Inversion</span></span>
+      <span class="more">More info &rarr;</span></span>
+    </button>
+    <button class="proj" data-p="mipc" type="button">
+      <span class="thumb"><svg viewBox="0 0 400 225" role="img" aria-label="Diagram of a stopping-power Bragg peak"><rect width="400" height="225" fill="#f4f7f9"/><line x1="50" y1="30" x2="50" y2="190" stroke="#1f3a5f" stroke-width="2"/><line x1="50" y1="190" x2="370" y2="190" stroke="#1f3a5f" stroke-width="2"/><path d="M60 170 C180 165 280 150 320 60 L340 185" fill="none" stroke="#0e7c7b" stroke-width="3"/><text x="200" y="215" font-size="12" fill="#5a5a5a" text-anchor="middle">Stopping power against depth (Bragg peak)</text></svg></span>
+      <span class="body"><span class="year">2024</span>
+      <h3>Minimally_Ionising_Particle_Calculator</h3>
+      <p class="sum">Stopping power and energy loss for minimally ionising particles.</p>
+      <span class="chips"><span class="chip">Jupyter</span><span class="chip">NumPy</span><span class="chip">Physics modelling</span></span>
+      <span class="more">More info &rarr;</span></span>
+    </button>
   </div>
 
-  <div class="card">
-    <h3><a href="https://github.com/ssc-maire/DoseAndFluxCalculator">DoseAndFluxCalculator</a>
-      <span class="pill lang">Python</span></h3>
-    <p>A calculation toolkit for determining radiation dose rates in the atmosphere due to an
-    incoming spectrum of particles from space. 2 stars, 1 fork.</p>
-    <p class="snippet-label">Code — dose rates from a rigidity spectrum</p>
-<pre>calculate_from_rigidity_spec(rigiditySpectrum,
-                             altitudesInkm,
-                             particleName="proton",
-                             verticalCutOffRigidity=0.0)
-# returns a DataFrame of dose and flux rates at each altitude</pre>
+  <div class="yearhead">2025 — HEPI and SAIRA</div>
+  <div class="proj-grid">
+    <button class="proj" data-p="hepi" type="button">
+      <span class="thumb"><svg viewBox="0 0 400 225" role="img" aria-label="Diagram of a layered Cherenkov detector"><rect width="400" height="225" fill="#f4f7f9"/><rect x="120" y="50" width="160" height="26" fill="#1f3a5f"/><rect x="120" y="86" width="160" height="26" fill="#0e7c7b"/><rect x="120" y="122" width="160" height="26" fill="#b7791f"/><rect x="120" y="158" width="160" height="26" fill="#1f3a5f"/><path d="M200 20 L170 190 M200 20 L230 190" stroke="#5a5a5a" stroke-width="1.5" stroke-dasharray="5 4"/><text x="200" y="215" font-size="12" fill="#5a5a5a" text-anchor="middle">Layered Cherenkov detector, particle tracks</text></svg></span>
+      <span class="body"><span class="year">2025 – 2026</span>
+      <h3>HEPI — Cherenkov detector for an ESA CubeSat</h3>
+      <p class="sum">Geant4 simulations of signals and backgrounds for the ESA HEPI CubeSat. Lead author, JGR 2026.</p>
+      <span class="chips"><span class="chip">Geant4</span><span class="chip">C++</span><span class="chip">Monte Carlo</span><span class="chip">Simulation</span></span>
+      <span class="more">More info &rarr;</span></span>
+    </button>
+    <button class="proj" data-p="saira" type="button">
+      <span class="thumb"><svg viewBox="0 0 400 225" role="img" aria-label="Diagram of a balloon-borne radiation detector"><rect width="400" height="225" fill="#f4f7f9"/><circle cx="200" cy="70" r="42" fill="#0e7c7b" opacity=".85"/><path d="M200 112 L185 150 L215 150 Z" fill="#1f3a5f"/><rect x="180" y="150" width="40" height="18" fill="#b7791f"/><path d="M60 200 H340" stroke="#1f3a5f" stroke-width="2"/><path d="M330 200 L315 192 M330 200 L315 208" stroke="#1f3a5f" stroke-width="2"/><text x="200" y="218" font-size="12" fill="#5a5a5a" text-anchor="middle">Balloon-borne detector measuring radiation at altitude</text></svg></span>
+      <span class="body"><span class="year">2025 – 2026</span>
+      <h3>SAIRA instruments</h3>
+      <p class="sum">Balloon- and aircraft-borne detectors measuring ionising radiation at altitude. Co-author, 2026.</p>
+      <span class="chips"><span class="chip">Python</span><span class="chip">Instrumentation</span><span class="chip ds">Data analysis</span></span>
+      <span class="more">More info &rarr;</span></span>
+    </button>
   </div>
 
-  <div class="card">
-    <h3><a href="https://github.com/ChrisSWDavis/Minimally_Ionising_Particle_Calculator">Minimally_Ionising_Particle_Calculator</a>
-      <span class="pill lang">Jupyter Notebook</span></h3>
-    <p>Notebooks calculating stopping power and energy loss for minimally ionising particles,
-    including rigidity-to-energy conversion and STAR stopping-power calculations.</p>
-    <p class="snippet-label">Code — rigidity to energy, written out by hand</p>
-<pre>def calc_energy_from_rigidity_in_MeV(rigidity_in_GV, Z=1, A=1):
-    T0 = A * 0.938
-    energy_in_GeV = -T0 + np.sqrt(T0**2 + ((rigidity_in_GV * Z / A)**2))
-    return energy_in_GeV * 1000.0</pre>
+  <div class="yearhead">2026 — Data science</div>
+  <div class="proj-grid">
+    <button class="proj" data-p="gymnastics" type="button">
+      <span class="thumb"><svg viewBox="0 0 400 225" role="img" aria-label="Bar chart of gymnastics apparatus scores"><rect width="400" height="225" fill="#f4f7f9"/><g fill="#0e7c7b"><rect x="50" y="120" width="34" height="70"/><rect x="105" y="95" width="34" height="95"/><rect x="160" y="130" width="34" height="60"/><rect x="215" y="70" width="34" height="120"/><rect x="270" y="105" width="34" height="85"/><rect x="325" y="140" width="34" height="50"/></g><line x1="40" y1="190" x2="370" y2="190" stroke="#1f3a5f" stroke-width="2"/><text x="50" y="212" font-size="12" fill="#5a5a5a">Apparatus scores, optimised team line-up</text></svg></span>
+      <span class="body"><span class="year">2026</span>
+      <h3>British Gymnastics team-selection tool</h3>
+      <p class="sum">Optimisation and machine learning for team selection, built for LA 2028.</p>
+      <span class="chips"><span class="chip ds">Python</span><span class="chip ds">Optimisation</span><span class="chip ds">Machine learning</span><span class="chip ds">Data science</span></span>
+      <span class="more">More info &rarr;</span></span>
+    </button>
   </div>
 </section>
 
@@ -500,6 +515,172 @@ c = dec.Decimal(299792458.0)                    # m/s</pre>
   <p>&copy; Chris Davis. Last updated December 2026. Built from my public portfolio;
   project and publication details as listed on GitHub and ResearchGate.</p>
 </div></footer>
+
+<dialog id="detail">
+  <div class="d-head"><h3 id="d-title"></h3><button class="d-close" id="d-close" type="button">Close</button></div>
+  <div class="d-body" id="d-body"></div>
+</dialog>
+
+<script>
+const DETAILS = {
+athena: { title: "ATHENA / PhD research", meta: "2017 – 2021 · Research · The Open University",
+  chips: ["Geant4","C++","Monte Carlo","HPC"],
+  body: `<p>My PhD used Geant4 Monte Carlo modelling to predict the X-ray-like background in ESA&rsquo;s ATHENA Wide Field Imager caused by incoming cosmic rays, and to test ways of lowering it — including magnetic shielding with a dual solenoid and a Helmholtz coil-like design, validated against beamline experiments.</p>
+  <p><b>What I did:</b> built the Geant4 simulation of the instrument and its shielding, ran it on HPC, compared simulated and measured backgrounds, and published the mitigation results.</p>
+  <p><b>Links:</b> <a href="https://doi.org/10.21954/ou.ro.00012e1f">PhD thesis (Open University repository)</a> · <a href="https://doi.org/10.1117/1.JATIS.7.3.034001">ATHENA/WFI background, JATIS 2021</a> · <a href="https://doi.org/10.1117/1.JATIS.9.2.024008">Dual solenoid shield, JATIS 2023</a> · <a href="https://doi.org/10.1088/1748-0221/13/01/C01015">Mitigation strategies, JINST 2018</a></p>`,
+  code: `def calc_energy_from_rigidity_in_MeV(rigidity_in_GV, Z=1, A=1):
+    T0 = A * 0.938
+    energy_in_GeV = -T0 + np.sqrt(T0**2 + ((rigidity_in_GV * Z / A)**2))
+    return energy_in_GeV * 1000.0` },
+surf: { title: "SURF", meta: "2017 – 2021 · Research · PhD era",
+  chips: ["Geant4","Simulation","Data analysis"],
+  body: `<p>Simulating the SURF instrument to investigate an excess of electrons observed in the inner Van Allen belt — the zones of trapped charged particles around Earth.</p>
+  <p><b>What I did:</b> Geant4 simulations of the instrument&rsquo;s response to the trapped-particle environment, to test what could explain the excess.</p>` },
+maire: { title: "MAIRE+", meta: "2021 – present · Research + Software · Met Office / SWIMMR",
+  chips: ["Fortran","Python","Data pipelines","Operational systems"],
+  body: `<p>Lead developer of MAIRE+, an operational Fortran/Python atmospheric radiation nowcasting pipeline on Met Office systems under the SWIMMR programme. It models the aviation radiation environment in real time and compares its predictions with in-situ measurements during ground-level enhancements.</p>
+  <p><b>What I did:</b> led the development of the pipeline that now runs operationally, giving radiation information for aviation.</p>
+  <p><b>Links:</b> <a href="https://spaceweather.surrey.ac.uk/maire-s_nowcast.php">Live MAIRE-S nowcast</a> · <a href="https://doi.org/10.1029/2022SW003155">MAIRE+ paper, Space Weather 2022</a></p>` },
+cosrayiso: { title: "CosRayModifiedISO", meta: "2022 · Software · Python · 6 stars, 2 forks",
+  chips: ["Python","Data library","APIs"],
+  body: `<p>A Python library for acquiring galactic cosmic-ray spectra at Earth from the ISO model as modified by DLR — one of the building blocks the radiation models are built on.</p>
+  <p><b>Links:</b> <a href="https://github.com/ssc-maire/CosRayModifiedISO">github.com/ssc-maire/CosRayModifiedISO</a></p>`,
+  code: `def getRigidityFluxesFromRigidities(
+        solarModulationWparameter: float,
+        atomicNumber: int,
+        rigidityListInGV: list):
+    """Differential rigidity flux at total rigidities (GV)."""` },
+prct: { title: "ParticleRigidityCalculationTools", meta: "2022 · Software · Python · 4 stars, 1 fork",
+  chips: ["Python","Numerical methods","Data tools"],
+  body: `<p>Python functions for converting particle data between kinetic energy and rigidity (typically expressed in GV), and vice versa — the unit conversions every cosmic-ray calculation starts with.</p>
+  <p><b>Links:</b> <a href="https://github.com/ssc-maire/ParticleRigidityCalculationTools">github.com/ssc-maire/ParticleRigidityCalculationTools</a></p>`,
+  code: `import ParticleRigidityCalculationTools as PRCT
+
+particleKineticEnergyInMeV = [250.0, 578.5, 1056.8, 5123.9]
+PRCT.convertParticleEnergyToRigidity(particleKineticEnergyInMeV,
+    particleMassAU=1.0, particleChargeAU=1.0)
+# -> rigidities of 0.729, 1.192, 1.761 and 5.989 GV` },
+doseflux: { title: "DoseAndFluxCalculator", meta: "2022 · Software · Python · 2 stars, 1 fork",
+  chips: ["Python","Pandas","Data pipelines"],
+  body: `<p>A calculation toolkit for determining radiation dose rates in the atmosphere due to an incoming spectrum of particles from space. Its docstring explicitly references the MAIRE energy grid, and it imports ParticleRigidityCalculationTools.</p>
+  <p><b>Links:</b> <a href="https://github.com/ssc-maire/DoseAndFluxCalculator">github.com/ssc-maire/DoseAndFluxCalculator</a></p>`,
+  code: `calculate_from_rigidity_spec(rigiditySpectrum,
+                             altitudesInkm,
+                             particleName="proton",
+                             verticalCutOffRigidity=0.0)
+# returns a DataFrame of dose and flux rates at each altitude` },
+toolkit: { title: "Cut-off rigidity toolkit", meta: "2023 · Research · Sole author, ESWW 2023 poster",
+  chips: ["Python","MAGNETOCOSMICS","Modelling"],
+  body: `<p>An open-source Python wrapper for MAGNETOCOSMICS for calculating cut-off rigidities and asymptotic directions in Earth&rsquo;s magnetosphere. Presented as a sole-author poster at the European Space Weather Week 2023 in Toulouse.</p>
+  <p><b>Links:</b> <a href="https://github.com/ssc-maire/AsymptoticDirectionsCalculator-public">AsymptoticDirectionsCalculator-public on GitHub</a></p>`,
+  code: `def get_magcos_asymp_dirs(
+        array_of_lats_and_longs=...,
+        KpIndex=2,
+        dateAndTime=dt.datetime.now(),
+        ...):
+    print("running MAGNETOCOSMICS to acquire asymptotic directions...")
+    MAGCOSrunManager = MAGNETOCOSMICSrunManager(dateAndTime, KpIndex, cache=cache)` },
+asympdirs: { title: "AsymptoticDirectionsCalculator-public", meta: "2023 · Software · Python · 3 stars, 1 fork",
+  chips: ["Python","MAGNETOCOSMICS","Modelling"],
+  body: `<p>Python library for calculating asymptotic directions and vertical cut-off rigidities — the code behind the cut-off rigidity toolkit poster. It feeds directly into MAIRE+ and AniMAIRE.</p>
+  <p><b>Links:</b> <a href="https://github.com/ssc-maire/AsymptoticDirectionsCalculator-public">github.com/ssc-maire/AsymptoticDirectionsCalculator-public</a></p>`,
+  code: `def get_magcos_asymp_dirs(
+        array_of_lats_and_longs=...,
+        KpIndex=2,
+        dateAndTime=dt.datetime.now(),
+        ...):
+    print("running MAGNETOCOSMICS to acquire asymptotic directions...")` },
+cherenkov: { title: "SpaceCherenkovSimulator", meta: "2023 · Software · Jupyter Notebook · 3 stars, 1 fork",
+  chips: ["Python","Geant4","Jupyter"],
+  body: `<p>A Python-based tool to simulate the effect of interplanetary charged particles and the Van Allen belts on count rates and pulse height distributions in simple Cherenkov detectors in space. Related work: the HEPI Cherenkov detector simulations.</p>
+  <p><b>Links:</b> <a href="https://github.com/ssc-maire/SpaceCherenkovSimulator">github.com/ssc-maire/SpaceCherenkovSimulator</a></p>`,
+  code: `self.direction_command = "/gps/pos/type Surface\\n" + \\
+                         "/gps/pos/shape Sphere\\n" + \\
+                         f"/gps/pos/radius {sphere_radius_in_mm} mm\\n" + \\
+                         "/gps/ang/type cos\\n" + \\
+                         "/gps/ang/maxtheta 90 deg\\n"` },
+animaire: { title: "AniMAIRE", meta: "2024 · Research + Software · Lead author, Space Weather 2024",
+  chips: ["Python","XGBoost","Data modelling","PyPI"],
+  body: `<p>Creator and maintainer of AniMAIRE, an open-source Python package on PyPI for calculating atmospheric ionising radiation dose rates and single event effect rates during anisotropic conditions, with an XGBoost fast path for cut-off rigidity. Lead-authored the 2024 <i>Space Weather</i> paper on it.</p>
+  <p><b>What I did:</b> designed and built the package, including the machine-learning fast path that predicts cut-off rigidities instead of running the full magnetospheric calculation every time.</p>
+  <p><b>Links:</b> <a href="https://github.com/ssc-maire/AniMAIRE-public">AniMAIRE-public on GitHub</a> · <a href="https://doi.org/10.1029/2024SW003985">AniMAIRE paper, Space Weather 2024</a> · <a href="https://arxiv.org/abs/2405.03818">arXiv preprint</a></p>`,
+  code: `def run_from_spectra(
+        proton_rigidity_spectrum=None,
+        alpha_rigidity_spectrum=None,
+        reference_pitch_angle_latitude=0.0,
+        reference_pitch_angle_longitude=45.0,
+        altitudes_in_kft=None,
+        Kp_index=None,
+        date_and_time=None,
+        use_OTSOpy=True,
+        ...) -> DoseRateFrame:` },
+animairepub: { title: "AniMAIRE-public", meta: "2024 · Software · Jupyter Notebook · 6 stars, 5 forks",
+  chips: ["Python","Jupyter Notebook","Data modelling"],
+  body: `<p>The AniMAIRE code itself: a Python toolkit for calculating dose rates in Earth&rsquo;s atmosphere from any incoming proton or alpha particle spectra, with any pitch angle distribution, and during any magnetospheric conditions.</p>
+  <p><b>Links:</b> <a href="https://github.com/ssc-maire/AniMAIRE-public">github.com/ssc-maire/AniMAIRE-public</a> · <a href="https://doi.org/10.1029/2024SW003985">Related publication: AniMAIRE, Space Weather, 2024</a></p>` },
+gle77: { title: "GLE77 — atmospheric radiation during a ground-level enhancement", meta: "2024 – 2026 · Research · Lead author, Space Weather Oct 2026",
+  chips: ["Python","Statistics","Data analysis","Inversion"],
+  body: `<p>Lead author of the October 2026 <i>Space Weather</i> paper reporting observations of atmospheric radiation increases during GLE 77 from new airborne and ground-level instruments, based on a non-parametric joint inversion of solar energetic particle spectra and pitch-angle distributions using P-splines, NNLS and jackknife uncertainty estimates.</p>
+  <p><b>What I did:</b> led the analysis that turned the new balloon and aircraft measurements into particle spectra, and compared them against MAIRE+.</p>
+  <p><b>Links:</b> <a href="https://doi.org/10.1029/2026SW005279">GLE77 paper, Space Weather 2026</a></p>` },
+mipc: { title: "Minimally_Ionising_Particle_Calculator", meta: "2024 · Software · Jupyter Notebook",
+  chips: ["Jupyter","NumPy","Physics modelling"],
+  body: `<p>Notebooks calculating stopping power and energy loss for minimally ionising particles, including rigidity-to-energy conversion and STAR stopping-power calculations.</p>
+  <p><b>Links:</b> <a href="https://github.com/ChrisSWDavis/Minimally_Ionising_Particle_Calculator">github.com/ChrisSWDavis/Minimally_Ionising_Particle_Calculator</a></p>`,
+  code: `def calc_energy_from_rigidity_in_MeV(rigidity_in_GV, Z=1, A=1):
+    T0 = A * 0.938
+    energy_in_GeV = -T0 + np.sqrt(T0**2 + ((rigidity_in_GV * Z / A)**2))
+    return energy_in_GeV * 1000.0` },
+hepi: { title: "HEPI — Cherenkov detector for an ESA CubeSat", meta: "2025 – 2026 · Research · Lead author, JGR: Space Physics Mar 2026",
+  chips: ["Geant4","C++","Monte Carlo","Simulation"],
+  body: `<p>Led Geant4 detector simulations characterising the signals and backgrounds in a low Earth orbiting Cherenkov detector, and background mitigation strategies, for the ESA HEPI CubeSat. Lead-authored in <i>JGR: Space Physics</i>, March 2026.</p>
+  <p><b>Links:</b> <a href="https://doi.org/10.1029/2025JA034538">HEPI paper, JGR 2026</a> · <a href="https://arxiv.org/abs/2507.03838">arXiv preprint</a> · <a href="https://github.com/ssc-maire/SpaceCherenkovSimulator">Related code: SpaceCherenkovSimulator</a></p>`,
+  code: `def run_gras_simulation():
+    with open("gras_bash_script.sh","w") as gras_bash_script:
+        gras_bash_script.write("#!/bin/bash\\n")
+        gras_bash_script.write("source /home/chrisswdavis/gras-06-00-beta/config/gras-env.sh\\n")
+        gras_bash_script.write("gras template_gras_input_macro.in\\n")` },
+saira: { title: "SAIRA instruments", meta: "2025 – 2026 · Research · Co-author, Space Weather Jun 2026",
+  chips: ["Python","Instrumentation","Data analysis"],
+  body: `<p>Co-author of the June 2026 <i>Space Weather</i> paper on the development and deployment of the Smart Active Ionising Radiation at Altitude (SAIRA) instruments for space weather applications — balloon- and aircraft-borne detectors measuring ionising radiation at altitude.</p>
+  <p><b>What I did:</b> the SAIRA instruments are the new airborne detectors whose GLE77 measurements were compared against MAIRE+ in my 2026 paper.</p>
+  <p><b>Links:</b> <a href="https://doi.org/10.1029/2026SW004939">SAIRA paper, Space Weather 2026</a> · <a href="https://doi.org/10.1029/2026SW005279">GLE77 paper, which used the SAIRA measurements</a></p>` },
+gymnastics: { title: "British Gymnastics team-selection tool", meta: "2026 · Data science · Faculty Fellowship host project",
+  chips: ["Python","Optimisation","Machine learning","Data science"],
+  body: `<p>Built a Python optimisation tool for British Gymnastics to optimise team selection for international competitions, using machine learning to evaluate the optimisation methods. Host project of my Faculty Fellowship in Data Science (October–November 2026), planned for use at LA 2028.</p>
+  <p><b>What I did:</b> the tool picks the team line-up that maximises expected score across apparatus, and the machine learning step tests how robust that pick is.</p>` }
+};
+const dlg = document.getElementById("detail");
+const dTitle = document.getElementById("d-title");
+const dBody = document.getElementById("d-body");
+document.querySelectorAll(".proj").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    const d = DETAILS[btn.dataset.p];
+    if(!d) return;
+    const thumb = btn.querySelector(".thumb");
+    const isSvg = thumb && thumb.innerHTML.indexOf("<svg") !== -1;
+    dTitle.textContent = d.title;
+    let html = "";
+    if(thumb){
+      html += isSvg ? '<div class="hero-svg">' + thumb.innerHTML + '</div>'
+                    : '<div>' + thumb.innerHTML + '</div>';
+      html += isSvg ? '<p class="meta">Diagram drawn for this page, not data.</p>' : '';
+    }
+    html += '<p class="meta">' + d.meta + '</p>';
+    html += '<div class="chips">' + d.chips.map(function(c){
+      return '<span class="chip">' + c + '</span>';
+    }).join("") + '</div>';
+    html += d.body;
+    if(d.code){
+      html += '<p class="snippet-label">Code</p><pre>' + d.code.replace(/&/g,"&amp;").replace(/</g,"&lt;") + '</pre>';
+    }
+    dBody.innerHTML = html;
+    dlg.showModal();
+  });
+});
+document.getElementById("d-close").addEventListener("click", function(){ dlg.close(); });
+dlg.addEventListener("click", function(e){ if(e.target === dlg) dlg.close(); });
+</script>
 
 </body>
 </html>
