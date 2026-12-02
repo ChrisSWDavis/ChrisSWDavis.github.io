@@ -28,17 +28,11 @@
 // ===========================================================================
 
 const WORK_IN_PROGRESS = [
-  { title: "SAIRA instruments", status: "Ongoing",
-    text: "Analysing data from the new balloon- and aircraft-borne radiation instruments, and comparing the measurements against MAIRE+.",
-    link: { href: "https://doi.org/10.1029/2026SW004939", text: "SAIRA paper (Space Weather, 2026)" } },
-  { title: "MAIRE+ and MAIRE-S", status: "Ongoing",
-    text: "Keeping the operational atmospheric radiation nowcast running on Met Office systems and validating it against new measurements.",
-    link: { href: "https://spaceweather.surrey.ac.uk/maire-s_nowcast.php", text: "Live MAIRE-S nowcast" } },
-  { title: "AniMAIRE", status: "Maintained",
-    text: "Maintaining the open-source Python package on PyPI, including the XGBoost cut-off rigidity fast path.",
-    link: { href: "https://github.com/ssc-maire/AniMAIRE-public", text: "AniMAIRE-public on GitHub" } },
-  { title: "Finding my next role", status: "Open to work",
-    text: "Looking for a data science role first, then research software engineering or scientific computing. See the roles I am looking for in the About section.",
+  { title: "This site is a work in progress", status: "New",
+    text: "I built this portfolio in December 2026 and I am still adding to it — new projects, papers and figures as they come.",
+    link: null },
+  { title: "Figures still to add", status: "To do",
+    text: "The 2018 Mitigation strategies paper figures are not here yet, and the ESWW 2023 posters are phone screenshots for now. Both will be replaced with full-resolution versions when I have the files.",
     link: null },
 ];
 
