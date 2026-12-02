@@ -25,6 +25,13 @@
       + '<span class="more">More info &rarr;</span></span></button>';
   }
 
+  // Publication thumbnails: any <img data-pubimg="key"> in the static
+  // Publications section gets its picture from images.js.
+  document.querySelectorAll("img[data-pubimg]").forEach(function (img) {
+    var src = IMAGES[img.dataset.pubimg];
+    if (src) { img.src = src; }
+  });
+
   // Featured projects, in the order they appear in PROJECTS.
   document.getElementById("featured-grid").innerHTML =
     PROJECTS.filter(function (p) { return p.featured; })
