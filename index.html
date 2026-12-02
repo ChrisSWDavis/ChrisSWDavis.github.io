@@ -147,7 +147,7 @@
 <nav><div class="wrap">
   <a href="#about">About</a><a href="#featured">Featured</a><a href="#projects">Projects</a>
   <a href="#publications">Publications</a><a href="#conferences">Conferences</a>
-  <a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  <a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a><a href="#credits">Image credits</a>
 </div></nav>
 
 <main class="wrap">
@@ -509,6 +509,23 @@
   are on <a href="https://www.researchgate.net/profile/Chris-Davis-13">ResearchGate</a>.</p>
 </section>
 
+<section id="credits">
+  <h2>Image credits</h2>
+  <p>Every image on this page is used under a licence that allows it, with attribution.
+  Figures from my published papers are <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>:
+  the MAIRE+ dose map (Space Weather, 2022), the AniMAIRE algorithm diagram (Space Weather, 2024),
+  the GLE77 neutron-monitor increases (Space Weather, 2026), the SAIRA instrument photo
+  (Space Weather, 2026), and the HEPI detector geometries and count rates
+  (JGR: Space Physics, 2026). Figures from my arXiv preprints are
+  <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>: the cut-off rigidity
+  and dose-rate maps (arXiv:2212.08229) and the Geant4 particle tracks (arXiv:2212.06974).
+  Dose maps, the logo and the animation from the AniMAIRE repository are
+  <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, as stated in the
+  repository&rsquo;s LICENCE file. Poster panels and notebook plots are my own work, &copy; Chris Davis,
+  as is my profile photo. The two drawn diagrams (Van Allen belts, gymnastics apparatus) were made
+  for this page. Each project&rsquo;s detail panel names its image and licence.</p>
+</section>
+
 </main>
 
 <footer><div class="wrap">
@@ -525,7 +542,7 @@
 const DETAILS = {
 athena: { title: "ATHENA / PhD research", meta: "2017 – 2021 · Research · The Open University",
   chips: ["Geant4","C++","Monte Carlo","HPC"],
-  imgcap: "Geant4 geometry and particle tracks, from my Helmholtz coil magnetic shield preprint.",
+  imgcap: "Geant4 geometry and particle tracks, from my Helmholtz coil magnetic shield preprint (CC BY-SA 4.0).",
   body: `<p>My PhD used Geant4 Monte Carlo modelling to predict the X-ray-like background in ESA&rsquo;s ATHENA Wide Field Imager caused by incoming cosmic rays, and to test ways of lowering it — including magnetic shielding with a dual solenoid and a Helmholtz coil-like design, validated against beamline experiments.</p>
   <p><b>What I did:</b> built the Geant4 simulation of the instrument and its shielding, ran it on HPC, compared simulated and measured backgrounds, and published the mitigation results.</p>
   <p><b>Links:</b> <a href="https://doi.org/10.21954/ou.ro.00012e1f">PhD thesis (Open University repository)</a> · <a href="https://doi.org/10.1117/1.JATIS.7.3.034001">ATHENA/WFI background, JATIS 2021</a> · <a href="https://doi.org/10.1117/1.JATIS.9.2.024008">Dual solenoid shield, JATIS 2023</a> · <a href="https://doi.org/10.1088/1748-0221/13/01/C01015">Mitigation strategies, JINST 2018</a></p>`,
@@ -539,13 +556,13 @@ surf: { title: "SURF", meta: "2017 – 2021 · Research · PhD era",
   <p><b>What I did:</b> Geant4 simulations of the instrument&rsquo;s response to the trapped-particle environment, to test what could explain the excess.</p>` },
 maire: { title: "MAIRE+", meta: "2021 – present · Research + Software · Met Office / SWIMMR",
   chips: ["Fortran","Python","Data pipelines","Operational systems"],
-  imgcap: "Global effective dose rate map from galactic cosmic rays, Fig. 21 of the MAIRE+ paper (Space Weather, 2022).",
+  imgcap: "Global effective dose rate map from galactic cosmic rays, Fig. 21 of the MAIRE+ paper (Space Weather, 2022) (CC BY 4.0).",
   body: `<p>Lead developer of MAIRE+, an operational Fortran/Python atmospheric radiation nowcasting pipeline on Met Office systems under the SWIMMR programme. It models the aviation radiation environment in real time and compares its predictions with in-situ measurements during ground-level enhancements.</p>
   <p><b>What I did:</b> led the development of the pipeline that now runs operationally, giving radiation information for aviation.</p>
   <p><b>Links:</b> <a href="https://spaceweather.surrey.ac.uk/maire-s_nowcast.php">Live MAIRE-S nowcast</a> · <a href="https://doi.org/10.1029/2022SW003155">MAIRE+ paper, Space Weather 2022</a></p>` },
 cosrayiso: { title: "CosRayModifiedISO", meta: "2022 · Software · Python · 6 stars, 2 forks",
   chips: ["Python","Data library","APIs"],
-  imgcap: "Cut-off rigidity against Kp index, from the MAIRE+ variation paper (preprint, 2022).",
+  imgcap: "Cut-off rigidity against Kp index, from the MAIRE+ variation paper (preprint, 2022) (CC BY-SA 4.0).",
   body: `<p>A Python library for acquiring galactic cosmic-ray spectra at Earth from the ISO model as modified by DLR — one of the building blocks the radiation models are built on.</p>
   <p><b>Links:</b> <a href="https://github.com/ssc-maire/CosRayModifiedISO">github.com/ssc-maire/CosRayModifiedISO</a></p>`,
   code: `def getRigidityFluxesFromRigidities(
@@ -555,7 +572,7 @@ cosrayiso: { title: "CosRayModifiedISO", meta: "2022 · Software · Python · 6 
     """Differential rigidity flux at total rigidities (GV)."""` },
 prct: { title: "ParticleRigidityCalculationTools", meta: "2022 · Software · Python · 4 stars, 1 fork",
   chips: ["Python","Numerical methods","Data tools"],
-  imgcap: "The AniMAIRE algorithm flowchart, showing the five-step workflow and its dependency packages.",
+  imgcap: "The AniMAIRE algorithm flowchart, from the AniMAIRE paper (Space Weather, 2024) (CC BY 4.0).",
   body: `<p>Python functions for converting particle data between kinetic energy and rigidity (typically expressed in GV), and vice versa — the unit conversions every cosmic-ray calculation starts with.</p>
   <p><b>Links:</b> <a href="https://github.com/ssc-maire/ParticleRigidityCalculationTools">github.com/ssc-maire/ParticleRigidityCalculationTools</a></p>`,
   code: `import ParticleRigidityCalculationTools as PRCT
@@ -566,7 +583,7 @@ PRCT.convertParticleEnergyToRigidity(particleKineticEnergyInMeV,
 # -> rigidities of 0.729, 1.192, 1.761 and 5.989 GV` },
 doseflux: { title: "DoseAndFluxCalculator", meta: "2022 · Software · Python · 2 stars, 1 fork",
   chips: ["Python","Pandas","Data pipelines"],
-  imgcap: "Dose-rate maps at 34,000 ft with flight routes, from the MAIRE+ variation paper (preprint, 2022).",
+  imgcap: "Dose-rate maps at 34,000 ft with flight routes, from the MAIRE+ variation paper (preprint, 2022) (CC BY-SA 4.0).",
   body: `<p>A calculation toolkit for determining radiation dose rates in the atmosphere due to an incoming spectrum of particles from space. Its docstring explicitly references the MAIRE energy grid, and it imports ParticleRigidityCalculationTools.</p>
   <p><b>Links:</b> <a href="https://github.com/ssc-maire/DoseAndFluxCalculator">github.com/ssc-maire/DoseAndFluxCalculator</a></p>`,
   code: `calculate_from_rigidity_spec(rigiditySpectrum,
@@ -576,7 +593,7 @@ doseflux: { title: "DoseAndFluxCalculator", meta: "2022 · Software · Python ·
 # returns a DataFrame of dose and flux rates at each altitude` },
 toolkit: { title: "Cut-off rigidity toolkit", meta: "2023 · Research · Sole author, ESWW 2023 poster",
   chips: ["Python","MAGNETOCOSMICS","Modelling"],
-  imgcap: "Simulation-o-sphere diagram from my ESWW 2023 poster on the MAGNETOCOSMICS wrapper.",
+  imgcap: "Simulation-o-sphere diagram from my ESWW 2023 poster on the MAGNETOCOSMICS wrapper (my own work, &copy; Chris Davis).",
   body: `<p>An open-source Python wrapper for MAGNETOCOSMICS for calculating cut-off rigidities and asymptotic directions in Earth&rsquo;s magnetosphere. Presented as a sole-author poster at the European Space Weather Week 2023 in Toulouse.</p>
   <p><b>Links:</b> <a href="https://github.com/ssc-maire/AsymptoticDirectionsCalculator-public">AsymptoticDirectionsCalculator-public on GitHub</a></p>`,
   code: `def get_magcos_asymp_dirs(
@@ -588,7 +605,7 @@ toolkit: { title: "Cut-off rigidity toolkit", meta: "2023 · Research · Sole au
     MAGCOSrunManager = MAGNETOCOSMICSrunManager(dateAndTime, KpIndex, cache=cache)` },
 asympdirs: { title: "AsymptoticDirectionsCalculator-public", meta: "2023 · Software · Python · 3 stars, 1 fork",
   chips: ["Python","MAGNETOCOSMICS","Modelling"],
-  imgcap: "Anisotropic dose map panel from my ESWW 2023 poster on the MAGNETOCOSMICS wrapper.",
+  imgcap: "Anisotropic dose map panel from my ESWW 2023 poster on the MAGNETOCOSMICS wrapper (my own work, &copy; Chris Davis).",
   body: `<p>Python library for calculating asymptotic directions and vertical cut-off rigidities — the code behind the cut-off rigidity toolkit poster. It feeds directly into MAIRE+ and AniMAIRE.</p>
   <p><b>Links:</b> <a href="https://github.com/ssc-maire/AsymptoticDirectionsCalculator-public">github.com/ssc-maire/AsymptoticDirectionsCalculator-public</a></p>`,
   code: `def get_magcos_asymp_dirs(
@@ -599,7 +616,7 @@ asympdirs: { title: "AsymptoticDirectionsCalculator-public", meta: "2023 · Soft
     print("running MAGNETOCOSMICS to acquire asymptotic directions...")` },
 cherenkov: { title: "SpaceCherenkovSimulator", meta: "2023 · Software · Jupyter Notebook · 3 stars, 1 fork",
   chips: ["Python","Geant4","Jupyter"],
-  imgcap: "Simulated count rates against latitude, Fig. 5 of the HEPI paper (JGR: Space Physics, 2026).",
+  imgcap: "Simulated count rates against latitude, Fig. 5 of the HEPI paper (JGR: Space Physics, 2026) (CC BY 4.0).",
   body: `<p>A Python-based tool to simulate the effect of interplanetary charged particles and the Van Allen belts on count rates and pulse height distributions in simple Cherenkov detectors in space. Related work: the HEPI Cherenkov detector simulations.</p>
   <p><b>Links:</b> <a href="https://github.com/ssc-maire/SpaceCherenkovSimulator">github.com/ssc-maire/SpaceCherenkovSimulator</a></p>`,
   code: `self.direction_command = "/gps/pos/type Surface\\n" + \\
@@ -609,7 +626,7 @@ cherenkov: { title: "SpaceCherenkovSimulator", meta: "2023 · Software · Jupyte
                          "/gps/ang/maxtheta 90 deg\\n"` },
 animaire: { title: "AniMAIRE", meta: "2024 · Research + Software · Lead author, Space Weather 2024",
   chips: ["Python","XGBoost","Data modelling","PyPI"],
-  imgcap: "AniMAIRE anisotropic dose rate map at 40,000 ft, from the AniMAIRE repository.",
+  imgcap: "AniMAIRE anisotropic dose rate map at 40,000 ft, from the AniMAIRE repository (CC BY-NC-SA 4.0).",
   body: `<p>Creator and maintainer of AniMAIRE, an open-source Python package on PyPI for calculating atmospheric ionising radiation dose rates and single event effect rates during anisotropic conditions, with an XGBoost fast path for cut-off rigidity. Lead-authored the 2024 <i>Space Weather</i> paper on it.</p>
   <p><b>What I did:</b> designed and built the package, including the machine-learning fast path that predicts cut-off rigidities instead of running the full magnetospheric calculation every time.</p>
   <p><b>Links:</b> <a href="https://github.com/ssc-maire/AniMAIRE-public">AniMAIRE-public on GitHub</a> · <a href="https://doi.org/10.1029/2024SW003985">AniMAIRE paper, Space Weather 2024</a> · <a href="https://arxiv.org/abs/2405.03818">arXiv preprint</a></p>`,
@@ -625,18 +642,18 @@ animaire: { title: "AniMAIRE", meta: "2024 · Research + Software · Lead author
         ...) -> DoseRateFrame:` },
 animairepub: { title: "AniMAIRE-public", meta: "2024 · Software · Jupyter Notebook · 6 stars, 5 forks",
   chips: ["Python","Jupyter Notebook","Data modelling"],
-  imgcap: "Animated AniMAIRE dose rate map, from the AniMAIRE repository.",
+  imgcap: "Animated AniMAIRE dose rate map, from the AniMAIRE repository (CC BY-NC-SA 4.0).",
   body: `<p>The AniMAIRE code itself: a Python toolkit for calculating dose rates in Earth&rsquo;s atmosphere from any incoming proton or alpha particle spectra, with any pitch angle distribution, and during any magnetospheric conditions.</p>
   <p><b>Links:</b> <a href="https://github.com/ssc-maire/AniMAIRE-public">github.com/ssc-maire/AniMAIRE-public</a> · <a href="https://doi.org/10.1029/2024SW003985">Related publication: AniMAIRE, Space Weather, 2024</a></p>` },
 gle77: { title: "GLE77 — atmospheric radiation during a ground-level enhancement", meta: "2024 – 2026 · Research · Lead author, Space Weather Oct 2026",
   chips: ["Python","Statistics","Data analysis","Inversion"],
-  imgcap: "Neutron monitor count-rate percentage increases during GLE77, Fig. 1 of the GLE77 paper (Space Weather, 2026).",
+  imgcap: "Neutron monitor count-rate percentage increases during GLE77, Fig. 1 of the GLE77 paper (Space Weather, 2026) (CC BY 4.0).",
   body: `<p>Lead author of the October 2026 <i>Space Weather</i> paper reporting observations of atmospheric radiation increases during GLE 77 from new airborne and ground-level instruments, based on a non-parametric joint inversion of solar energetic particle spectra and pitch-angle distributions using P-splines, NNLS and jackknife uncertainty estimates.</p>
   <p><b>What I did:</b> led the analysis that turned the new balloon and aircraft measurements into particle spectra, and compared them against MAIRE+.</p>
   <p><b>Links:</b> <a href="https://doi.org/10.1029/2026SW005279">GLE77 paper, Space Weather 2026</a></p>` },
 mipc: { title: "Minimally_Ionising_Particle_Calculator", meta: "2024 · Software · Jupyter Notebook",
   chips: ["Jupyter","NumPy","Physics modelling"],
-  imgcap: "Stopping-power values histogram, a plot output from my Minimally Ionising Particle Calculator notebooks.",
+  imgcap: "Stopping-power values histogram, a plot output from my Minimally Ionising Particle Calculator notebooks (my own work, &copy; Chris Davis).",
   body: `<p>Notebooks calculating stopping power and energy loss for minimally ionising particles, including rigidity-to-energy conversion and STAR stopping-power calculations.</p>
   <p><b>Links:</b> <a href="https://github.com/ChrisSWDavis/Minimally_Ionising_Particle_Calculator">github.com/ChrisSWDavis/Minimally_Ionising_Particle_Calculator</a></p>`,
   code: `def calc_energy_from_rigidity_in_MeV(rigidity_in_GV, Z=1, A=1):
@@ -645,7 +662,7 @@ mipc: { title: "Minimally_Ionising_Particle_Calculator", meta: "2024 · Software
     return energy_in_GeV * 1000.0` },
 hepi: { title: "HEPI — Cherenkov detector for an ESA CubeSat", meta: "2025 – 2026 · Research · Lead author, JGR: Space Physics Mar 2026",
   chips: ["Geant4","C++","Monte Carlo","Simulation"],
-  imgcap: "GRAS simulation geometries, Fig. 1 of the HEPI paper (JGR: Space Physics, 2026).",
+  imgcap: "GRAS simulation geometries, Fig. 1 of the HEPI paper (JGR: Space Physics, 2026) (CC BY 4.0).",
   body: `<p>Led Geant4 detector simulations characterising the signals and backgrounds in a low Earth orbiting Cherenkov detector, and background mitigation strategies, for the ESA HEPI CubeSat. Lead-authored in <i>JGR: Space Physics</i>, March 2026.</p>
   <p><b>Links:</b> <a href="https://doi.org/10.1029/2025JA034538">HEPI paper, JGR 2026</a> · <a href="https://arxiv.org/abs/2507.03838">arXiv preprint</a> · <a href="https://github.com/ssc-maire/SpaceCherenkovSimulator">Related code: SpaceCherenkovSimulator</a></p>`,
   code: `def run_gras_simulation():
@@ -655,7 +672,7 @@ hepi: { title: "HEPI — Cherenkov detector for an ESA CubeSat", meta: "2025 –
         gras_bash_script.write("gras template_gras_input_macro.in\\n")` },
 saira: { title: "SAIRA instruments", meta: "2025 – 2026 · Research · Co-author, Space Weather Jun 2026",
   chips: ["Python","Instrumentation","Data analysis"],
-  imgcap: "The SAIRA-A aircraft instrument case, Fig. 1 of the SAIRA paper (Space Weather, 2026).",
+  imgcap: "The SAIRA-A aircraft instrument case, Fig. 1 of the SAIRA paper (Space Weather, 2026) (CC BY 4.0).",
   body: `<p>Co-author of the June 2026 <i>Space Weather</i> paper on the development and deployment of the Smart Active Ionising Radiation at Altitude (SAIRA) instruments for space weather applications — balloon- and aircraft-borne detectors measuring ionising radiation at altitude.</p>
   <p><b>What I did:</b> the SAIRA instruments are the new airborne detectors whose GLE77 measurements were compared against MAIRE+ in my 2026 paper.</p>
   <p><b>Links:</b> <a href="https://doi.org/10.1029/2026SW004939">SAIRA paper, Space Weather 2026</a> · <a href="https://doi.org/10.1029/2026SW005279">GLE77 paper, which used the SAIRA measurements</a></p>` },
