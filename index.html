@@ -1,1 +1,388 @@
-Hello World
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chris Davis — Computational Physicist &amp; Data Scientist</title>
+<meta name="description" content="Chris Davis: computational physicist and data scientist working on atmospheric radiation, space weather and scientific software. Lead developer of MAIRE+, creator of AniMAIRE.">
+<style>
+  :root { --navy:#1f3a5f; --teal:#0e7c7b; --ink:#1c1c1c; --muted:#5a5a5a;
+          --line:#dfe3e8; --bg:#ffffff; --soft:#f4f7f9; --amber:#b7791f; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+         color:var(--ink); line-height:1.55; background:var(--bg); }
+  a { color:var(--teal); }
+  a:hover { text-decoration:underline; }
+  header.hero { background:linear-gradient(135deg,#1f3a5f 0%,#0e7c7b 100%); color:#fff; padding:3.5rem 1.25rem 2.5rem; }
+  .wrap { max-width:880px; margin:0 auto; padding:0 1.25rem; }
+  header.hero h1 { margin:0 0 .25rem; font-size:2.2rem; line-height:1.15; }
+  header.hero p.tag { margin:.25rem 0 1rem; font-size:1.15rem; opacity:.95; }
+  header.hero p.intro { max-width:640px; opacity:.92; }
+  .links { margin-top:1.25rem; display:flex; flex-wrap:wrap; gap:.5rem; }
+  .links a { color:#fff; border:1px solid rgba(255,255,255,.6); border-radius:999px;
+             padding:.35rem .9rem; text-decoration:none; font-size:.9rem; }
+  .links a:hover { background:rgba(255,255,255,.15); text-decoration:none; }
+  nav { position:sticky; top:0; background:#fff; border-bottom:1px solid var(--line); z-index:10; }
+  nav .wrap { display:flex; flex-wrap:wrap; gap:1.1rem; padding-top:.6rem; padding-bottom:.6rem; }
+  nav a { color:var(--navy); text-decoration:none; font-size:.92rem; font-weight:600; }
+  nav a:hover { color:var(--teal); }
+  main section { padding:2rem 0 0.5rem; }
+  h2 { color:var(--navy); font-size:1.35rem; border-bottom:2px solid var(--navy);
+       padding-bottom:.3rem; margin:0 0 1rem; }
+  h3 { margin:1.1rem 0 .2rem; font-size:1.08rem; }
+  h3 a { color:var(--ink); text-decoration:none; }
+  h3 a:hover { color:var(--teal); }
+  p { margin:.35rem 0 .7rem; }
+  .meta { color:var(--muted); font-size:.9rem; }
+  .card { background:var(--soft); border:1px solid var(--line); border-radius:10px;
+          padding:1rem 1.1rem; margin:0 0 .9rem; }
+  .card p:last-child { margin-bottom:0; }
+  .pill { display:inline-block; font-size:.78rem; font-weight:700; border-radius:999px;
+          padding:.1rem .55rem; margin-left:.4rem; vertical-align:middle; }
+  .pill.first { background:#e3f0e3; color:#2c6b2c; }
+  .pill.co { background:#fdf1d7; color:#8a5a00; }
+  .pill.lang { background:#e8eef5; color:var(--navy); }
+  .pill.type { background:#eef6f6; color:var(--teal); }
+  ul.tight { margin:.3rem 0 .8rem; padding-left:1.2rem; }
+  ul.tight li { margin-bottom:.35rem; }
+  .pub { margin-bottom:.85rem; }
+  .pub .t { font-weight:600; }
+  .pub .v { color:var(--muted); font-size:.92rem; }
+  .pub .d a { font-size:.9rem; }
+  figure { margin:1rem 0; }
+  figure img { max-width:100%; height:auto; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  figcaption { font-size:.88rem; color:var(--muted); margin-top:.35rem; }
+  .cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:0 .9rem; }
+  .timeline { border-left:3px solid var(--navy); padding-left:1rem; margin-left:.2rem; }
+  .timeline .role { margin-bottom:1rem; }
+  .timeline .role b { display:block; }
+  footer { border-top:1px solid var(--line); margin-top:2.5rem; padding:1.2rem 0 2.5rem;
+           color:var(--muted); font-size:.88rem; }
+  @media (max-width:560px){ header.hero h1{font-size:1.7rem;} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Dr Chris Davis</h1>
+    <p class="tag">Scientific Software Developer &middot; Data Specialist &middot; Computational Physicist</p>
+    <p class="intro">I model radiation in space and in the atmosphere, and build the software that
+    turns those models into tools people can actually use. I led development of MAIRE+, an atmospheric
+    radiation nowcasting system now running on Met Office systems, and I created AniMAIRE, an
+    open-source Python package for anisotropic cosmic-ray modelling.</p>
+    <div class="links">
+      <a href="https://github.com/ChrisSWDavis">GitHub</a>
+      <a href="https://www.linkedin.com/in/chrisswdavis/">LinkedIn</a>
+      <a href="https://www.researchgate.net/profile/Chris-Davis-13">ResearchGate</a>
+      <a href="mailto:chrisswdavis@gmail.com">chrisswdavis@gmail.com</a>
+    </div>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="#about">About</a><a href="#projects">Research</a><a href="#software">Software</a>
+  <a href="#publications">Publications</a><a href="#conferences">Conferences</a>
+  <a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="about">
+  <h2>About</h2>
+  <p>I am a Space Weather Researcher at the Surrey Space Centre, University of Surrey, in the
+  Space Environment and Protection Group. My PhD used Geant4 modelling to predict and lower the
+  X-ray-like background in ESA&rsquo;s ATHENA Wide Field Imager caused by incoming cosmic rays.
+  I now model the effects of radiation on doses in aviation, working with the UK Met Office,
+  ESA, the University of Oulu and UCLan.</p>
+  <p>I am moving towards data science and research software engineering roles: stable, in-house,
+  technical work where I can build tools around messy real data. My current focus is atmospheric
+  ionising radiation, ground-level enhancement events, neutron monitor data, cosmic-ray and solar
+  energetic particle transport, magnetospheric modelling and Geant4 Monte Carlo simulation.</p>
+  <p class="meta">20 publications &middot; 116 citations (ResearchGate, December 2026) &middot;
+  Based in Woking, Surrey, UK</p>
+</section>
+
+<section id="projects">
+  <h2>Research projects</h2>
+
+  <div class="card">
+    <h3>MAIRE+</h3>
+    <p>Lead developer of MAIRE+, an operational Fortran/Python atmospheric radiation nowcasting
+    pipeline on Met Office systems under the SWIMMR programme. It models the aviation radiation
+    environment in real time and compares its predictions with in-situ measurements during
+    ground-level enhancements. <a href="https://spaceweather.surrey.ac.uk/maire-s_nowcast.php">Live MAIRE-S nowcast</a></p>
+  </div>
+
+  <div class="card">
+    <h3>AniMAIRE</h3>
+    <p>Creator and maintainer of AniMAIRE, an open-source Python package on PyPI for calculating
+    atmospheric ionising radiation dose rates and single event effect rates during anisotropic
+    conditions, with an XGBoost fast path for cut-off rigidity. Lead-authored the 2024
+    <i>Space Weather</i> paper on it.</p>
+    <figure>
+      <img src="https://raw.githubusercontent.com/ssc-maire/AniMAIRE-public/main/Anisotropic_40kft_example.svg" alt="AniMAIRE anisotropic dose rate map at 40,000 ft" loading="lazy">
+      <figcaption>AniMAIRE anisotropic dose rate map at 40,000 ft, from the AniMAIRE repository.</figcaption>
+    </figure>
+  </div>
+
+  <div class="card">
+    <h3>GLE77 — atmospheric radiation during a ground-level enhancement</h3>
+    <p>Lead author of the October 2026 <i>Space Weather</i> paper reporting observations of
+    atmospheric radiation increases during GLE 77 from new airborne and ground-level instruments,
+    based on a non-parametric joint inversion of solar energetic particle spectra and pitch-angle
+    distributions.</p>
+  </div>
+
+  <div class="card">
+    <h3>SAIRA instruments</h3>
+    <p>Co-author of the June 2026 <i>Space Weather</i> paper on the development and deployment of
+    the Smart Active Ionising Radiation at Altitude (SAIRA) instruments for space weather
+    applications.</p>
+  </div>
+
+  <div class="card">
+    <h3>HEPI — Cherenkov detector for an ESA CubeSat</h3>
+    <p>Led Geant4 detector simulations characterising the signals and backgrounds in a low Earth
+    orbiting Cherenkov detector, and background mitigation strategies, for the ESA HEPI CubeSat.
+    Lead-authored in <i>JGR: Space Physics</i>, March 2026.</p>
+  </div>
+
+  <div class="card">
+    <h3>ATHENA / PhD research</h3>
+    <p>Geant4 modelling of the radiation-induced background for the ESA ATHENA Wide Field Imager,
+    mitigation strategies including magnetic shielding, and beamline experiments to validate the
+    simulations. PhD thesis, The Open University, 2021.</p>
+  </div>
+
+  <div class="card">
+    <h3>SURF</h3>
+    <p>Simulating the SURF instrument to investigate excess electrons in the inner Van Allen belt.</p>
+  </div>
+
+  <div class="card">
+    <h3>British Gymnastics team-selection tool</h3>
+    <p>Built a Python optimisation tool for British Gymnastics to optimise team selection for
+    international competitions, using machine learning to evaluate the optimisation methods.
+    Host project of my Faculty Fellowship in Data Science (October–November 2026), planned for
+    use at LA 2028.</p>
+  </div>
+
+  <div class="card">
+    <h3>Cut-off rigidity toolkit</h3>
+    <p>An open-source Python wrapper for MAGNETOCOSMICS for calculating cut-off rigidities and
+    asymptotic directions in Earth&rsquo;s magnetosphere. Presented as a sole-author poster at
+    ESWW 2023.</p>
+  </div>
+</section>
+
+<section id="software">
+  <h2>Software</h2>
+  <p>Public, open-source repositories. Only projects with real code and documentation are listed here.</p>
+
+  <div class="card">
+    <h3><a href="https://github.com/ssc-maire/AniMAIRE-public">AniMAIRE-public</a>
+      <span class="pill lang">Jupyter Notebook</span></h3>
+    <p>A Python toolkit for calculating dose rates in Earth&rsquo;s atmosphere from any incoming
+    proton or alpha particle spectra, with any pitch angle distribution, and during any
+    magnetospheric conditions. 6 stars, 5 forks. Related publication: AniMAIRE, <i>Space Weather</i>, 2024.</p>
+    <figure>
+      <img src="https://raw.githubusercontent.com/ssc-maire/AniMAIRE-public/main/39kft_heatmap_animation_no_contours_anisotropic.gif" alt="Animated AniMAIRE dose rate map" loading="lazy">
+      <figcaption>Animated AniMAIRE dose rate map, from the AniMAIRE repository.</figcaption>
+    </figure>
+  </div>
+
+  <div class="card">
+    <h3><a href="https://github.com/ssc-maire/CosRayModifiedISO">CosRayModifiedISO</a>
+      <span class="pill lang">Python</span></h3>
+    <p>A Python library for acquiring galactic cosmic ray spectra at Earth from the ISO model as
+    modified by DLR. 6 stars, 2 forks.</p>
+  </div>
+
+  <div class="card">
+    <h3><a href="https://github.com/ssc-maire/ParticleRigidityCalculationTools">ParticleRigidityCalculationTools</a>
+      <span class="pill lang">Python</span></h3>
+    <p>Python functions for converting particle data between kinetic energy and rigidity
+    (typically expressed in GV), and vice versa. 4 stars, 1 fork.</p>
+  </div>
+
+  <div class="card">
+    <h3><a href="https://github.com/ssc-maire/AsymptoticDirectionsCalculator-public">AsymptoticDirectionsCalculator-public</a>
+      <span class="pill lang">Python</span></h3>
+    <p>Python library for calculating asymptotic directions and vertical cut-off rigidities.
+    3 stars, 1 fork.</p>
+  </div>
+
+  <div class="card">
+    <h3><a href="https://github.com/ssc-maire/SpaceCherenkovSimulator">SpaceCherenkovSimulator</a>
+      <span class="pill lang">Jupyter Notebook</span></h3>
+    <p>A Python-based tool to simulate the effect of interplanetary charged particles and the
+    Van Allen belts on count rates and pulse height distributions in simple Cherenkov detectors
+    in space. 3 stars, 1 fork. Related work: HEPI Cherenkov detector simulations.</p>
+  </div>
+
+  <div class="card">
+    <h3><a href="https://github.com/ssc-maire/DoseAndFluxCalculator">DoseAndFluxCalculator</a>
+      <span class="pill lang">Python</span></h3>
+    <p>A calculation toolkit for determining radiation dose rates in the atmosphere due to an
+    incoming spectrum of particles from space. 2 stars, 1 fork.</p>
+  </div>
+
+  <div class="card">
+    <h3><a href="https://github.com/ChrisSWDavis/Minimally_Ionising_Particle_Calculator">Minimally_Ionising_Particle_Calculator</a>
+      <span class="pill lang">Jupyter Notebook</span></h3>
+    <p>Notebooks calculating stopping power and energy loss for minimally ionising particles,
+    including rigidity-to-energy conversion and STAR stopping-power calculations.</p>
+  </div>
+</section>
+
+<section id="publications">
+  <h2>Publications</h2>
+  <p>20 publications listed on ResearchGate. &ldquo;First author&rdquo; marks papers I led;
+  the rest are co-authored. DOIs link to the publisher or preprint.</p>
+
+  <h3>2026</h3>
+  <div class="pub"><span class="t">Observations of Atmospheric Radiation Increases During GLE 77 From New Airborne and Ground Level Instruments</span> <span class="pill co">Co-author</span><br>
+    <span class="v">Space Weather, 24(10), e2026SW005279.</span><br>
+    <span class="d"><a href="https://doi.org/10.1029/2026SW005279">doi.org/10.1029/2026SW005279</a></span></div>
+  <div class="pub"><span class="t">Development and Deployment of the Smart Active Ionising Radiation at Altitude (SAIRA) Instruments for Space Weather Applications</span> <span class="pill co">Co-author</span><br>
+    <span class="v">Space Weather, 24(6), e2026SW004939.</span><br>
+    <span class="d"><a href="https://doi.org/10.1029/2026SW004939">doi.org/10.1029/2026SW004939</a></span></div>
+  <div class="pub"><span class="t">Characterizing the Signals and Backgrounds in a Low Earth Orbiting Cherenkov Detector, and Background Mitigation Strategies</span> <span class="pill first">First author</span><br>
+    <span class="v">JGR: Space Physics, 131(3), e2025JA034538. (HEPI)</span><br>
+    <span class="d"><a href="https://doi.org/10.1029/2025JA034538">doi.org/10.1029/2025JA034538</a> &middot; <a href="https://arxiv.org/abs/2507.03838">arXiv preprint</a></span></div>
+
+  <h3>2025</h3>
+  <div class="pub"><span class="t">Background in Low Earth Orbiting Cherenkov Detectors, and Mitigation Strategies</span> <span class="pill first">First author</span><br>
+    <span class="v">Preprint, July 2025.</span><br>
+    <span class="d"><a href="https://doi.org/10.48550/arXiv.2507.03838">doi.org/10.48550/arXiv.2507.03838</a></span></div>
+
+  <h3>2024</h3>
+  <div class="pub"><span class="t">AniMAIRE — A New Openly Available Tool for Calculating Atmospheric Ionising Radiation Dose Rates and Single Event Effects During Anisotropic Conditions</span> <span class="pill first">First author</span><br>
+    <span class="v">Space Weather, 22(10), e2024SW003985.</span><br>
+    <span class="d"><a href="https://doi.org/10.1029/2024SW003985">doi.org/10.1029/2024SW003985</a> &middot; <a href="https://arxiv.org/abs/2405.03818">arXiv preprint</a></span></div>
+
+  <h3>2023</h3>
+  <div class="pub"><span class="t">Effectiveness of a dual solenoid magnetic shield at reducing x-ray-like background in silicon-based x-ray detectors</span> <span class="pill first">First author</span><br>
+    <span class="v">Journal of Astronomical Telescopes, Instruments, and Systems, 9(02), 024008.</span><br>
+    <span class="d"><a href="https://doi.org/10.1117/1.JATIS.9.2.024008">doi.org/10.1117/1.JATIS.9.2.024008</a></span></div>
+  <div class="pub"><span class="t">Development of an In-Progress Forecasting Model to Forecast Radiation Dose Rates Once a Ground-Level Enhancement has Begun</span> <span class="pill first">First author</span><br>
+    <span class="v">EGU General Assembly 2023.</span><br>
+    <span class="d"><a href="https://doi.org/10.5194/egusphere-egu23-7905">doi.org/10.5194/egusphere-egu23-7905</a></span></div>
+  <div class="pub"><span class="t">Extreme Geomagnetic Storms and Their Impacts on Aviation Radiation Environments</span> <span class="pill co">Co-author</span><br>
+    <span class="v">Poster, European Space Weather Week 2023, Toulouse.</span></div>
+  <div class="pub"><span class="t">Compact Cherenkov High Energy Proton Telescopes</span> <span class="pill co">Co-author</span><br>
+    <span class="v">Poster, European Space Weather Week 2023, Toulouse.</span></div>
+  <div class="pub"><span class="t">An Open-Source Python Wrapper for MAGNETOCOSMICS, for Calculating Cut-off Rigidities and Asymptotic Directions in Earth&rsquo;s Magnetosphere</span> <span class="pill first">First author</span><br>
+    <span class="v">Poster, European Space Weather Week 2023, Toulouse. Sole author.</span></div>
+  <div class="pub"><span class="t">Modelling Radiation in the Atmosphere due to Cosmic and Solar Particles: Activities to Model the Effects of Solar Energetic Particles at the University of Surrey, MAIRE+ and Beyond</span> <span class="pill first">First author</span><br>
+    <span class="v">Poster, European Space Weather Week 2023, Toulouse.</span></div>
+
+  <h3>2022</h3>
+  <div class="pub"><span class="t">A New Model for Nowcasting the Aviation Radiation Environment With Comparisons to In Situ Measurements During GLEs</span> <span class="pill co">Co-author</span><br>
+    <span class="v">Space Weather, 20(8), e2022SW003155. (MAIRE+)</span><br>
+    <span class="d"><a href="https://doi.org/10.1029/2022SW003155">doi.org/10.1029/2022SW003155</a></span></div>
+  <div class="pub"><span class="t">The Variation of Radiation Effective Dose Rates and Single Event Effect Rates at Aviation Altitudes with Magnetospheric Conditions and Geographic Location</span> <span class="pill first">First author</span><br>
+    <span class="v">Preprint, December 2022.</span><br>
+    <span class="d"><a href="https://doi.org/10.48550/arXiv.2212.08229">doi.org/10.48550/arXiv.2212.08229</a></span></div>
+  <div class="pub"><span class="t">The Effectiveness of a Simple Helmholtz coil-like Magnetic Shield at Reducing X-ray-like Background in Space-based X-ray Detectors</span> <span class="pill first">First author</span><br>
+    <span class="v">Preprint, December 2022.</span><br>
+    <span class="d"><a href="https://doi.org/10.48550/arXiv.2212.06974">doi.org/10.48550/arXiv.2212.06974</a></span></div>
+
+  <h3>2021</h3>
+  <div class="pub"><span class="t">Enhanced simulations on the Athena/Wide Field Imager instrumental background</span> <span class="pill co">Co-author</span><br>
+    <span class="v">Journal of Astronomical Telescopes, Instruments, and Systems, 7(03), 034001.</span><br>
+    <span class="d"><a href="https://doi.org/10.1117/1.JATIS.7.3.034001">doi.org/10.1117/1.JATIS.7.3.034001</a></span></div>
+  <div class="pub"><span class="t">The Simulation, Composition and Shielding of Radiation-Induced X-ray-like Background in Space-Based X-ray Astronomy Missions</span> <span class="pill first">First author</span><br>
+    <span class="v">PhD thesis, The Open University, June 2021. Sole author.</span><br>
+    <span class="d"><a href="https://doi.org/10.21954/ou.ro.00012e1f">doi.org/10.21954/ou.ro.00012e1f</a></span></div>
+
+  <h3>2020</h3>
+  <div class="pub"><span class="t">Enhanced simulations on the ATHENA/WFI instrumental background</span> <span class="pill co">Co-author</span><br>
+    <span class="v">Conference paper, Space Telescopes and Instrumentation 2020.</span><br>
+    <span class="d"><a href="https://doi.org/10.1117/12.2560932">doi.org/10.1117/12.2560932</a></span></div>
+
+  <h3>2018</h3>
+  <div class="pub"><span class="t">Predicting the particle-induced background for future x-ray astronomy missions: the importance of experimental validation for GEANT4 simulations</span> <span class="pill co">Co-author</span><br>
+    <span class="v">Conference paper, July 2018.</span><br>
+    <span class="d"><a href="https://doi.org/10.1117/12.2500298">doi.org/10.1117/12.2500298</a></span></div>
+  <div class="pub"><span class="t">Mitigation strategies against radiation-induced background for space astronomy missions</span> <span class="pill first">First author</span><br>
+    <span class="v">Journal of Instrumentation, 13(01), C01015.</span><br>
+    <span class="d"><a href="https://doi.org/10.1088/1748-0221/13/01/C01015">doi.org/10.1088/1748-0221/13/01/C01015</a></span></div>
+</section>
+
+<section id="conferences">
+  <h2>Conferences</h2>
+  <p>Conferences attended, with talks and posters where I presented.</p>
+  <ul class="tight">
+    <li><b>UK Space Weather and Space Environment Meeting IV</b>, Newcastle, 14–17 Sep 2026 — oral talk: validation of the MAIRE+/MAIRE-S model during GLE77.</li>
+    <li><b>RSECon26</b>, Sheffield (virtual), 9–11 Sep 2026 — attendee.</li>
+    <li><b>STEP-UP RSLondon Conference 2026</b>, Francis Crick Institute, London, 29 Jun 2026 — attendee.</li>
+    <li><b>Reinventing Space 2025 Gala Dinner and Sir Arthur Clarke Awards</b>, London, 28 Oct 2025 — attendee; my Surrey team won the 2025 Academic Study/Research Team Award.</li>
+    <li><b>STEP-UP RSLondon Conference 2025</b>, London, 7 Jul 2025 — attendee.</li>
+    <li><b>European Space Weather Week 2023</b>, Toulouse, 20–24 Nov 2023 — poster presenter, four posters (extreme geomagnetic storms, compact Cherenkov telescopes, MAGNETOCOSMICS wrapper, MAIRE+ and beyond).</li>
+    <li><b>EGU General Assembly 2023</b>, Vienna, 23–28 Apr 2023 — presenter: in-progress forecasting model for radiation dose rates during a ground-level enhancement.</li>
+    <li><b>COSPAR 2022</b>, Athens, 16–24 Jul 2022 — attendee.</li>
+    <li><b>ATHENA WFI consortium meeting</b>, Warsaw, 10–12 Oct 2017 — attendee.</li>
+  </ul>
+</section>
+
+<section id="work">
+  <h2>Work &amp; education</h2>
+  <div class="timeline">
+    <div class="role"><b>Space Weather Researcher — Surrey Space Centre, University of Surrey</b>
+      <span class="meta">Jan 2025 – present (part-time Jan–Nov 2025, full-time since Nov 2025)</span>
+      Atmospheric radiation and space weather research; SAIRA instruments; GLE77 lead-author paper.</div>
+    <div class="role"><b>Faculty Fellowship, Data Science — Faculty.ai, London</b>
+      <span class="meta">Oct – Nov 2026</span>
+      Eight-week full-time data science programme; host project with British Gymnastics.</div>
+    <div class="role"><b>Career break</b> <span class="meta">Apr 2024 – Jan 2025</span></div>
+    <div class="role"><b>Research Fellow in Space Weather and Atmospheric Radiation Modelling — Surrey Space Centre</b>
+      <span class="meta">Jan 2021 – Mar 2024</span>
+      Lead developer of MAIRE+ with the UK Met Office; Geant4 simulations for the ESA HEPI CubeSat.</div>
+    <div class="role"><b>PhD Researcher in Computational Physics — The Open University</b>
+      <span class="meta">Feb 2017 – Jun 2021</span>
+      Thesis: &ldquo;The Simulation, Composition and Shielding of Radiation-Induced X-ray-like Background in Space-Based X-ray Astronomy Missions&rdquo;.</div>
+    <div class="role"><b>MPhys in Physics — University of Warwick</b>
+      <span class="meta">2012 – 2016</span></div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="cols">
+    <div>
+      <h3>Data science &amp; Python</h3>
+      <p>Python, NumPy, SciPy, Pandas, Matplotlib, Jupyter, dask, xarray, XGBoost, scikit-learn;
+      PyTorch and TensorFlow at introductory level.</p>
+    </div>
+    <div>
+      <h3>Software &amp; systems</h3>
+      <p>C/C++, Fortran, bash, Linux and HPC, Docker, Git and GitHub Actions, pytest, PyPI packaging.</p>
+    </div>
+    <div>
+      <h3>Modelling</h3>
+      <p>Monte Carlo simulation, Geant4, radiation transport, magnetospheric modelling
+      (Tsyganenko, IGRF), cosmic-ray and solar energetic particle transport.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>The best way to reach me is by email at
+  <a href="mailto:chrisswdavis@gmail.com">chrisswdavis@gmail.com</a>, or via
+  <a href="https://www.linkedin.com/in/chrisswdavis/">LinkedIn</a>.
+  My code is on <a href="https://github.com/ChrisSWDavis">GitHub</a> and my publications
+  are on <a href="https://www.researchgate.net/profile/Chris-Davis-13">ResearchGate</a>.</p>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <p>&copy; Chris Davis. Last updated December 2026. Built from my public portfolio;
+  project and publication details as listed on GitHub and ResearchGate.</p>
+</div></footer>
+
+</body>
+</html>
